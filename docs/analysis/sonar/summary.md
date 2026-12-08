@@ -1,15 +1,15 @@
 # SonarQube 扫描摘要
 
-> 扫描时间 2026-11-24；规则集 Sonar way（Java）。
+> 扫描时间 2026-12-08；规则集 Sonar way（Java）。
 
 | 指标 | 原始代码 | 维护后 |
 |---|---|---|
-| ncloc | 7395 | 9014 |
-| comment_lines | 401 | 2448 |
-| comment_lines_density | 5.1 | 21.4 |
-| complexity | 1325 | 1718 |
-| cognitive_complexity | 1403 | 1676 |
-| duplicated_lines_density | 2.9 | 2.2 |
+| ncloc | 7395 | 9919 |
+| comment_lines | 401 | 2600 |
+| comment_lines_density | 5.1 | 20.8 |
+| complexity | 1325 | 1929 |
+| cognitive_complexity | 1403 | 1839 |
+| duplicated_lines_density | 2.9 | 2.1 |
 | bugs | 2 | 2 |
 | vulnerabilities | 51 | 40 |
 | code_smells | 0 | 0 |
@@ -17,9 +17,9 @@
 | reliability_rating | 3.0 | 3.0 |
 | security_rating | 4.0 | 3.0 |
 | sqale_rating | 1.0 | 1.0 |
-| files | 39 | 53 |
-| classes | 65 | 82 |
-| functions | 471 | 584 |
+| files | 39 | 60 |
+| classes | 65 | 90 |
+| functions | 471 | 647 |
 
 ## 问题明细
 

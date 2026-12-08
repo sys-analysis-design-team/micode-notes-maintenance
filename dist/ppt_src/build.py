@@ -186,7 +186,7 @@ def ai_page(d: Deck) -> None:
 
 def experience_page(d: Deck) -> None:
     s = d.slide()
-    d.header(s, "04 拓展", "体验增强与团队新功能", "深色模式 / 便签置顶 / 成员分支开发中")
+    d.header(s, "04 拓展", "体验增强与团队新功能", "深色模式 / 置顶 / 标签搜索 / 正文统计")
     d.picture_card(s, str(ASSETS / "shot_dark.png"), MARGIN, 1.68, w=2.0)
     d.text(s, MARGIN, 5.92, 2.0, 0.3, "M7 深色模式：三态切换",
            size=9, color=MUTED, line_spacing=1.2)
@@ -198,23 +198,30 @@ def experience_page(d: Deck) -> None:
         ("M8 便签置顶：", "多选批量置顶；置顶状态只存本机，不进备份 JSON。"),
     ], size=11, gap=14)
     d.rect(s, 8.1, 1.6, 4.62, 4.9, fill=SOFT, line=LINE, radius=0.06)
-    d.text(s, 8.4, 1.78, 4.0, 0.3, "团队新功能（成员分支开发中）",
+    d.text(s, 8.4, 1.78, 4.0, 0.3, "团队新功能（已合并 develop）",
            size=11.5, bold=True, color=TEAL_DARK)
-    d.text(s, 8.4, 2.12, 4.0, 0.3, "两位成员各提 1–2 个，与 M1–M9 不重复",
+    d.text(s, 8.4, 2.12, 4.0, 0.3, "标签/搜索 · 统计/排序，均带单测",
            size=9.5, color=MUTED)
+    members = [
+        ("刘嘉", "标签系统 + 站内搜索", "给便签打标签、按标签筛选；关键词全局搜索带相关度排序与历史记录。",
+         "+1,180 行 · 29 条单测", "raw_shot_search.png"),
+        ("罗奕峰", "正文统计 + 列表排序", "编辑页一键统计字符与行数；列表按编辑或创建时间四向排序。",
+         "+153 行 · 9 条单测", "raw_shot_stats.png"),
+    ]
     y = 2.6
-    for name in ("刘嘉", "罗奕峰"):
+    for name, feature, desc, stat, shot in members:
         d.rect(s, 8.4, y, 4.02, 1.8, fill=CARD, line=LINE, radius=0.08)
-        d.text(s, 8.62, y + 0.14, 1.5, 0.3, name, size=11, bold=True, color=NAVY)
-        d.chip(s, 11.15, y + 0.16, 1.05, 0.3, "待提交", size=9)
-        d.text(s, 8.62, y + 0.62, 3.6, 0.95, "功能名 + 一句话说明（做什么 + 怎么做）",
-               size=9.5, color=MUTED, line_spacing=1.3)
+        d.picture(s, str(ASSETS / shot), 8.55, y + 0.1, w=0.78)
+        d.text(s, 9.48, y + 0.1, 1.6, 0.28, name, size=10.5, bold=True, color=NAVY)
+        d.text(s, 9.48, y + 0.38, 2.85, 0.28, feature, size=9.5, bold=True, color=TEAL_DARK)
+        d.text(s, 9.48, y + 0.68, 2.85, 0.75, desc, size=8.5, color=MUTED, line_spacing=1.25)
+        d.text(s, 9.48, y + 1.45, 2.85, 0.25, stat, size=8.5, color=NAVY)
         y += 1.95
     d.footer(s)
     d.notes(s, "M7/M8 是组长这一轮加的体验项：深色模式按三态切换，但便签纸刻意保持浅色，"
                "因为纸张质感是这个产品的特征；置顶是本地 UI 状态，不进备份。"
-               "右侧两位成员的新功能正在各自分支上开发，提交后把卡片换成实际功能名与一句话。"
-               "【待更新】成员功能确定后，更新本页两个占位卡与第 10 页分工。")
+               "右侧两位成员的新功能已合并进 develop：刘嘉的标签与搜索改动最深，新加 5 个类、"
+               "29 条单测；罗奕峰的统计与排序是纯逻辑小类，9 条单测。")
 
 
 def class_diagram_page(d: Deck) -> None:
@@ -222,9 +229,9 @@ def class_diagram_page(d: Deck) -> None:
     d.header(s, "05 设计", "维护后架构与类设计", "新增类绿色、重构类橙色，分层不变")
     d.picture(s, str(ASSETS / "class_after.png"), 0.97, 1.68, w=11.4)
     d.text(s, MARGIN, 6.30, 12.09, 0.55,
-           "新增 15 个类全部落在既有分包内：data（ProviderSql）· tool（备份、提醒、AI、重复规则）"
-           "· ui（回收站、AI 配置、主题）；未引入新模块，未改动分层。"
-           "M7–M9 的 ThemeHelper 与 ReminderRepeats 已并入类图。",
+           "新增 22 个类全部落在既有分包内：data（ProviderSql、TagStore、TagSql、NoteListSort）· "
+           "tool（备份、提醒、AI、标签名、搜索 SQL、历史、统计）· ui（回收站、AI 配置、主题）；"
+           "成员分支新功能同样按原分层扩展，未引入新模块。",
            size=10.5, color=MUTED, line_spacing=1.3)
     d.footer(s)
     d.notes(s, "设计原则一句话：维护不另起炉灶，在原有分包里扩展；"
@@ -234,11 +241,11 @@ def class_diagram_page(d: Deck) -> None:
 def closeout_page(d: Deck) -> None:
     s = d.slide()
     d.header(s, "05 收束", "验证与团队分工", "全部数字可追溯到脚本与扫描报告")
-    stats = [("40", "条单测", "全部通过", TEAL),
-             ("5.1% → 21.4%", "注释密度", "标注前后", GREEN),
+    stats = [("78", "条单测", "全部通过", TEAL),
+             ("5.1% → 20.8%", "注释密度", "标注前后", GREEN),
              ("51 → 40", "Sonar 漏洞", "CRITICAL 2 → 0", "#B45309"),
              ("D → C", "安全评级", "修复 S5322/S5324", PURPLE),
-             ("2.9% → 2.2%", "重复行密度", "新增代码无复制膨胀", TEAL)]
+             ("2.9% → 2.1%", "重复行密度", "新增代码无复制膨胀", TEAL)]
     x = MARGIN
     for value, label, note, color in stats:
         d.rect(s, x, 1.62, 2.3, 1.66, fill=CARD, line=LINE, radius=0.06)
@@ -257,23 +264,22 @@ def closeout_page(d: Deck) -> None:
            color=TEAL_DARK)
     d.bullets(s, MARGIN, 4.86, 5.7, 1.5, [
         ("袁晨昕（组长）：", "M1–M9 维护代码、标注、PPT 与汇报"),
-        ("刘嘉：", "质量分析报告、成员分支新功能"),
-        ("罗奕峰：", "UML 图、成员分支新功能"),
+        ("刘嘉：", "质量分析报告、标签系统与站内搜索"),
+        ("罗奕峰：", "UML 图、正文统计与列表排序"),
     ], size=10.5, gap=6)
     d.text(s, 6.6, 4.52, 6.1, 0.3, "局限与仓库", size=11.5, bold=True,
            color=TEAL_DARK)
     d.text(s, 6.6, 4.86, 6.1, 1.7,
-           "gtask 退役包 36 个旧问题保留未修；Lint 剩余 178 个资源类 Warning 未逐条处理；"
+           "gtask 退役包 36 个旧问题保留未修；Lint 剩余 180 个资源类 Warning 未逐条处理；"
            "AI 仅支持 OpenAI 兼容接口。\n"
-           "9 项维护 +3,451 / −1,068 行、33 个文件；develop 领先 master 25 个提交；"
-           "报告、UML、扫描原始数据随交付包提供。",
+           "9 项维护 +3,451 / −1,068 行、33 个文件；成员功能 +1,333 / −16 行；"
+           "develop 领先 master 28 个提交；报告、UML、扫描原始数据随交付包提供。",
            size=9.5, color=MUTED, line_spacing=1.35)
     d.text(s, MARGIN, 6.6, 9.0, 0.35, "谢谢，请老师提问", size=12.5, color=TEAL_DARK)
     d.footer(s)
     d.notes(s, "五个数字按顺序报完就进入录屏，不逐条解释；"
                "如果老师问口径，指向 tools/ 脚本和 Sonar 的 JSON 原始输出。"
-               "最后 30 秒讲分工与局限；局限主动说出来，比被问到好。"
-               "【待更新】成员功能提交后，分工与数字需同步（Sonar/Lint 重扫、维护代码量重跑）。")
+               "最后 30 秒讲分工与局限；局限主动说出来，比被问到好。")
 
 
 def build(out: Path) -> Path:

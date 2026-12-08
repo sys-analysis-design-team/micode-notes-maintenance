@@ -10,10 +10,12 @@ package "ui" {
   class NotesListActivity #FFE8CC {
     +备份/恢复/回收站/导出菜单
     +置顶菜单
+    +标签筛选/搜索/排序
   }
   class NoteEditActivity #FFE8CC {
     +提醒设置
     +AI 摘要入口
+    +标签编辑/字数统计
   }
   class TrashActivity #D4EDDA {
     +恢复
@@ -83,6 +85,22 @@ package "tool" {
     +todos
     +fromAi
   }
+  class TagNames #D4EDDA {
+    +normalize()
+    +parse()/join()
+  }
+  class NoteSearchSql #D4EDDA {
+    +parseKeywords()
+    +withKeywords()
+    +relevanceOrder()
+  }
+  class SearchHistory #D4EDDA {
+    +record()/list()
+    +remove()/clear()
+  }
+  class NoteTextStatistics #D4EDDA {
+    +字数/行数统计
+  }
 }
 
 package "data" {
@@ -90,8 +108,21 @@ package "data" {
   class ProviderSql #D4EDDA {
     +构造参数化 SQL
   }
+  class TagStore #D4EDDA {
+    +listTags()
+    +tagIdsOfNote()
+    +setTagsOfNote()
+  }
+  class TagSql #D4EDDA {
+    +withTag()
+    +withTagArgs()
+  }
+  class NoteListSort #D4EDDA {
+    +fromPreference()
+    +toSql()
+  }
   class NotesDatabaseHelper {
-    +版本 v6（pinned、repeat_rule）
+    +版本 v7（tag、note_tag 表）
   }
 }
 
@@ -130,4 +161,18 @@ BackupUtils ..> NotesProvider
 
 NotesProvider ..> ProviderSql
 NotesProvider --> NotesDatabaseHelper
+
+' 成员分支新功能（刘嘉：标签/搜索；罗奕峰：统计/排序）
+NotesListActivity ..> TagStore
+NotesListActivity ..> TagSql
+NotesListActivity ..> NoteSearchSql
+NotesListActivity ..> SearchHistory
+NotesListActivity ..> NoteListSort
+NoteEditActivity ..> TagStore
+NoteEditActivity ..> TagNames
+NoteEditActivity ..> NoteTextStatistics
+TagStore ..> TagSql
+TagStore ..> TagNames
+TagStore --> NotesDatabaseHelper
+NoteSearchSql ..> TagSql
 @enduml

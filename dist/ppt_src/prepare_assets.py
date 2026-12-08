@@ -21,6 +21,10 @@ SHOTS = {
     "m6_ai_result.png": "shot_ai.png",
     "m7_dark_list.png": "shot_dark.png",
     "m8_pinned_list.png": "shot_pinned.png",
+    "m10_tag_edit.png": "shot_tags.png",
+    "m11_sort_dialog.png": "shot_sort.png",
+    "m12_statistics.png": "shot_stats.png",
+    "m13_search_history.png": "shot_search.png",
 }
 
 

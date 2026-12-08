@@ -1,6 +1,6 @@
 # STATUS — 小米便签开源维护大作业
 
-> 唯一当前状态入口。更新日期：2026-11-24
+> 唯一当前状态入口。更新日期：2026-12-08
 
 ## 一、任务硬指标
 
@@ -26,15 +26,16 @@
 | M5 回收站 | ✅ | 软删除/恢复/彻底删除；文件夹计数 10→9→10；触发器删正文 |
 | M4 提醒与通知 | ✅ | 通知弹出/点击回跳/改期/取消；精确权限 window=0；重启 `Rescheduled 1` |
 | M6 AI 摘要 + 待办 | ✅ | 真实 DeepSeek 在线成功；离线/断网回退；插入需确认；Key 不入库/备份/日志 |
-| JVM 单元测试 | ✅ 40/40 | `ProviderSqlTest` 7 + `NoteBackupCodecTest` 9 + `AiResultParserTest` 8 + `LocalNoteAnalyzerTest` 8 + `ReminderRepeatsTest` 8 |
-| 远端小组仓库 | ✅ | `https://github.com/sys-analysis-design-team/micode-notes-maintenance`，五个分支已推送 |
+| 成员功能（刘嘉/罗奕峰） | ✅ 12-01 已合并 develop | 刘嘉 `c7e80a7` 标签系统+站内搜索（+1,180/−10，5 类，29 单测）；罗奕峰 `9978cd7` 正文统计+列表排序（+153/−6，2 类，9 单测） |
+| JVM 单元测试 | ✅ 78/78 | 维护 40 条 + 成员功能 38 条（`TagSqlTest` 6、`TagNamesTest` 8、`NoteSearchSqlTest` 8、`SearchHistoryTest` 7、`NoteListSortTest` 3、`NoteTextStatisticsTest` 6） |
+| 远端小组仓库 | ✅ | `https://github.com/sys-analysis-design-team/micode-notes-maintenance`，远端 develop = `85ea7af`，五个分支 + 统计排序分支 |
 | 代码标注（38 个原始类） | ✅ 提交 `3917b03` | 3,080 行注释 / 覆盖 5,135 行代码；`docs/analysis/annotation_stats.md`、`annotation_coverage.md` |
 | 维护代码量统计 | ✅ | 9 项维护、3,451 新增 / 1,068 删除 / 4,519 行受影响、33 文件；`docs/analysis/maintenance_stats.md` |
-| 两份报告 | ✅ 初稿完成（第 3 章已同步 M7–M9） | `docs/report/quality_analysis.md`（4 章齐）、`reading_annotation_maintenance.md`（1–5 章齐）；9 项维护表、4,519 churn、15 类/1,259 行、40 单测、Lint 178、Sonar 重扫 |
-| Android Lint | ✅ 0 Error / 178 Warning | `docs/analysis/lint/`（txt + html + summary，2026-11-24 重扫）；M6 时 174，M7–M9 新增 4 条 |
-| SonarQube 扫描（前后对比） | ✅ 2026-11-24 重扫 | `docs/analysis/sonar/`；原始 53 问题/安全 D → 维护后 42 问题/安全 C；注释密度 5.1%→21.4%、重复率 2.9%→2.2%；脚本 `tools/scan_sonar.py` |
-| UML 图（PlantUML） | ✅ 已补 M7–M9 | `docs/uml/`：用例图×2（新增 3 个用例）、包图×2、维护后类图（含 ThemeHelper/ReminderRepeats），PNG 已重渲染 |
-| 成果 PPT 10 页 | ✅ v2 初版（2026-11-24） | `dist/小米便签开源软件维护.pptx` + PDF；源在 `dist/ppt_src/`；10 页重排：M9 并入第 6 页、新增第 8 页（M7/M8 + 刘嘉/罗奕峰占位卡）、验证与总结并为第 10 页；第 9 页已换新类图、第 10 页数字刷新；视觉评审 PASS 0 错误 |
+| 两份报告 | ✅ 2026-12-08 同步成员功能 | `docs/report/quality_analysis.md`（4 章齐）、`reading_annotation_maintenance.md`（1–5 章齐）；3.1 加成员功能表、3.3 数字更新、3.4 补 4 张截图；78 单测、Lint 180、Sonar 最终口径 |
+| Android Lint | ✅ 0 Error / 180 Warning | `docs/analysis/lint/`（txt + html + summary，2026-12-08 重扫）；M6 174 → 9 项维护 178 → 成员合并 180 |
+| SonarQube 扫描（前后对比） | ✅ 2026-12-08 重扫 | `docs/analysis/sonar/`；原始 53 问题/安全 D → 维护后 42 问题/安全 C；60 文件/90 类、注释密度 5.1%→20.8%、重复率 2.9%→2.1%；脚本 `tools/scan_sonar.py` |
+| UML 图（PlantUML） | ✅ 已含成员功能 7 类 | `docs/uml/`：用例图×2、包图×2、维护后类图（+TagStore/TagSql/NoteListSort/TagNames/NoteSearchSql/SearchHistory/NoteTextStatistics），PNG 已重渲染并同步 PPT |
+| 成果 PPT 10 页 | ✅ 2026-12-08 回填完成 | `dist/小米便签开源软件维护.pptx` + PDF；第 8 页成员卡换实际功能（标签搜索/统计排序 + 小截图）、第 9 页类图 22 类、第 10 页 78 单测/20.8%/180/28 提交 + 分工；视觉评审仅 small-text warning、0 error |
 
 ## 三、维护项
 
@@ -79,13 +80,13 @@
 
 ## 六、下一步
 
-1. M7–M9 已全部完成（深色模式/置顶/提醒重复）；12/10 功能冻结，之前可再评估是否补新功能。
-2. 报告收尾：第 3 章与 Sonar/Lint 数字已同步（2026-11-24 重扫）；剩通读定稿与第 5 章按实际使用补充（M9 的 TIME_SET 竞态可作「使用中发现的问题 → 解决」素材）。
-3. PPT：已换新类图与数字（本次收尾提交）；剩演示录屏（25 秒连续操作）、组员功能定后回填第 8 页占位卡与第 10 页分工。
-4. 组员新功能提名：11/26 前收「功能名 + 做什么 + 怎么做」三行，汇总查重；成员功能合并后重跑
-   `python tools/count_maintenance.py`、`python tools/scan_sonar.py --skip-base`、`sh gradlew lintDebug`，重渲染类图再回填 PPT。
-5. 推送状态（2026-11-24）：git 通道恢复后已 fetch + rebase 对齐（本地独有的 PPT v2、push 脚本
-   两个提交因内容已在远端被跳过），收尾提交已 ff 推送。**远端 develop = 本地 HEAD = `134debb`
-   （master..HEAD 24 提交，工作区干净）**；历史中 `a96e97db` 是 API 通道首次推送的 CRLF 版本，
-   已被 `5c0055b` 覆盖。
-   兜底脚本：`tools/gh_api_push.py`（提交里的精确 blob，不读工作区）。
+1. **演示录屏（唯一硬缺口）**：25 秒连续操作（新建 → 提醒 → 通知 → 回收站恢复 → 导出/备份 → AI 摘要），PPT 第 10 页已留位置。
+2. 报告通读定稿（内容已齐，12-08 数字已同步；M9 的 TIME_SET 竞态可作「使用中发现的问题 → 解决」素材）。
+3. 本次 12-08 改动待提交推送：build.py/类图/报告/STATUS/截图。推送前问主人。
+4. 汇报前核对分工页与三人实际提交一致（已按 develop 提交记录写实）。
+
+## 七、历史推送记录
+
+- 2026-11-24：远端 develop = 本地 `134debb`（master..HEAD 24 提交）。
+- 2026-12-01：组员合并后远端 develop = `85ea7af`（master..HEAD 28 提交）。
+- 兜底脚本：`tools/gh_api_push.py`（提交里的精确 blob，不读工作区）。

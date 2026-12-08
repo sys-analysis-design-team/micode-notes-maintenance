@@ -1,4 +1,4 @@
-D:\AI\Workspace\Projects\mipnote-oss\res\layout\note_edit.xml:88: Warning: This LinearLayout should use android:layout_height="wrap_content" [ScrollViewSize]
+D:\AI\Workspace\Projects\mipnote-oss\res\layout\note_edit.xml:99: Warning: This LinearLayout should use android:layout_height="wrap_content" [ScrollViewSize]
                     android:layout_height="fill_parent"
                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
@@ -7,10 +7,10 @@ D:\AI\Workspace\Projects\mipnote-oss\res\layout\note_edit.xml:88: Warning: This 
    to wrap_content rather than fill_parent or match_parent in the scrolling
    dimension.
 
-D:\AI\Workspace\Projects\mipnote-oss\src\net\micode\notes\ui\NoteEditActivity.java:482: Warning: Consider using apply() instead; commit writes its data to persistent storage immediately, whereas apply will handle it in the background [ApplySharedPref]
+D:\AI\Workspace\Projects\mipnote-oss\src\net\micode\notes\ui\NoteEditActivity.java:498: Warning: Consider using apply() instead; commit writes its data to persistent storage immediately, whereas apply will handle it in the background [ApplySharedPref]
             mSharedPrefs.edit().putInt(PREFERENCE_FONT_SIZE, mFontSizeId).commit();
                                                                           ~~~~~~~~
-D:\AI\Workspace\Projects\mipnote-oss\src\net\micode\notes\ui\NotesListActivity.java:232: Warning: Consider using apply() instead; commit writes its data to persistent storage immediately, whereas apply will handle it in the background [ApplySharedPref]
+D:\AI\Workspace\Projects\mipnote-oss\src\net\micode\notes\ui\NotesListActivity.java:285: Warning: Consider using apply() instead; commit writes its data to persistent storage immediately, whereas apply will handle it in the background [ApplySharedPref]
                 sp.edit().putBoolean(PREFERENCE_ADD_INTRODUCTION, true).commit();
                                                                         ~~~~~~~~
 
@@ -41,7 +41,7 @@ D:\AI\Workspace\Projects\mipnote-oss\src\net\micode\notes\gtask\remote\GTaskClie
 
    https://developer.android.com/reference/java/util/Locale.html#default_locale
 
-D:\AI\Workspace\Projects\mipnote-oss\src\net\micode\notes\ui\NoteEditActivity.java:677: Warning: Field requires API level 31 (current min is 23): android.provider.Settings#ACTION_REQUEST_SCHEDULE_EXACT_ALARM [InlinedApi]
+D:\AI\Workspace\Projects\mipnote-oss\src\net\micode\notes\ui\NoteEditActivity.java:842: Warning: Field requires API level 31 (current min is 23): android.provider.Settings#ACTION_REQUEST_SCHEDULE_EXACT_ALARM [InlinedApi]
                         Intent intent = new Intent(Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM,
                                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
@@ -89,13 +89,13 @@ D:\AI\Workspace\Projects\mipnote-oss\build.gradle.kts:16: Warning: Not targeting
 
    https://developer.android.com/distribute/best-practices/develop/target-sdk.html
 
-D:\AI\Workspace\Projects\mipnote-oss\src\net\micode\notes\ui\NoteEditActivity.java:1023: Warning: Avoid passing null as the view root (needed to resolve layout parameters on the inflated layout's root element) [InflateParams]
+D:\AI\Workspace\Projects\mipnote-oss\src\net\micode\notes\ui\NoteEditActivity.java:1188: Warning: Avoid passing null as the view root (needed to resolve layout parameters on the inflated layout's root element) [InflateParams]
         View view = LayoutInflater.from(this).inflate(R.layout.note_edit_list_item, null);
                                                                                     ~~~~
-D:\AI\Workspace\Projects\mipnote-oss\src\net\micode\notes\ui\NotesListActivity.java:251: Warning: Avoid passing null as the view root (needed to resolve layout parameters on the inflated layout's root element) [InflateParams]
+D:\AI\Workspace\Projects\mipnote-oss\src\net\micode\notes\ui\NotesListActivity.java:304: Warning: Avoid passing null as the view root (needed to resolve layout parameters on the inflated layout's root element) [InflateParams]
         mNotesListView.addFooterView(LayoutInflater.from(this).inflate(R.layout.note_list_footer, null),
                                                                                                   ~~~~
-D:\AI\Workspace\Projects\mipnote-oss\src\net\micode\notes\ui\NotesListActivity.java:292: Warning: Avoid passing null as the view root (needed to resolve layout parameters on the inflated layout's root element) [InflateParams]
+D:\AI\Workspace\Projects\mipnote-oss\src\net\micode\notes\ui\NotesListActivity.java:369: Warning: Avoid passing null as the view root (needed to resolve layout parameters on the inflated layout's root element) [InflateParams]
                     R.layout.note_list_dropdown_menu, null);
                                                       ~~~~
 
@@ -114,17 +114,6 @@ D:\AI\Workspace\Projects\mipnote-oss\AndroidManifest.xml:43: Warning: Redundant 
    When an activity does not have a label attribute, it will use the one from
    the application tag. Since the application has already specified the same
    label, the label on this activity can be omitted.
-
-D:\AI\Workspace\Projects\mipnote-oss\gradle\wrapper\gradle-wrapper.properties:5: Warning: A newer version of Gradle than 9.2.1 is available: 9.9.2 [AndroidGradlePluginVersion]
-distributionUrl=https://services.gradle.org/distributions/gradle-9.2.1-bin.zip
-                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-   Explanation for issues of type "AndroidGradlePluginVersion":
-   This detector looks for usage of the Android Gradle Plugin where the
-   version you are using is not the current stable release. Using older
-   versions is fine, and there are cases where you deliberately want to stick
-   with an older version. However, you may simply not be aware that a more
-   recent version is available, and that is what this lint check helps find.
 
 D:\AI\Workspace\Projects\mipnote-oss\gradle\libs.versions.toml:8: Warning: A newer version of androidx.activity:activity than 1.8.0 is available: 1.13.0 [GradleDependency]
 activity = "1.8.0"
@@ -229,22 +218,22 @@ D:\AI\Workspace\Projects\mipnote-oss\src\net\micode\notes\gtask\remote\GTaskMana
 D:\AI\Workspace\Projects\mipnote-oss\src\net\micode\notes\gtask\remote\GTaskSyncService.java:66: Warning: Do not place Android context classes in static fields (static reference to GTaskASyncTask which has field mContext pointing to Context); this is a memory leak [StaticFieldLeak]
     private static GTaskASyncTask mSyncTask = null;
             ~~~~~~
-D:\AI\Workspace\Projects\mipnote-oss\src\net\micode\notes\ui\NoteEditActivity.java:751: Warning: This AsyncTask class should be static or leaks might occur (anonymous android.os.AsyncTask) [StaticFieldLeak]
+D:\AI\Workspace\Projects\mipnote-oss\src\net\micode\notes\ui\NoteEditActivity.java:916: Warning: This AsyncTask class should be static or leaks might occur (anonymous android.os.AsyncTask) [StaticFieldLeak]
         new AsyncTask<Void, Void, AiAnalysis>() {
         ^
-D:\AI\Workspace\Projects\mipnote-oss\src\net\micode\notes\ui\NotesListActivity.java:533: Warning: This AsyncTask class should be static or leaks might occur (anonymous android.os.AsyncTask) [StaticFieldLeak]
+D:\AI\Workspace\Projects\mipnote-oss\src\net\micode\notes\ui\NotesListActivity.java:641: Warning: This AsyncTask class should be static or leaks might occur (anonymous android.os.AsyncTask) [StaticFieldLeak]
         new AsyncTask<Void, Void, HashSet<AppWidgetAttribute>>() {
         ^
-D:\AI\Workspace\Projects\mipnote-oss\src\net\micode\notes\ui\NotesListActivity.java:879: Warning: This AsyncTask class should be static or leaks might occur (anonymous android.os.AsyncTask) [StaticFieldLeak]
+D:\AI\Workspace\Projects\mipnote-oss\src\net\micode\notes\ui\NotesListActivity.java:1241: Warning: This AsyncTask class should be static or leaks might occur (anonymous android.os.AsyncTask) [StaticFieldLeak]
         new AsyncTask<Void, Void, String>() {
         ^
-D:\AI\Workspace\Projects\mipnote-oss\src\net\micode\notes\ui\NotesListActivity.java:905: Warning: This AsyncTask class should be static or leaks might occur (anonymous android.os.AsyncTask) [StaticFieldLeak]
+D:\AI\Workspace\Projects\mipnote-oss\src\net\micode\notes\ui\NotesListActivity.java:1267: Warning: This AsyncTask class should be static or leaks might occur (anonymous android.os.AsyncTask) [StaticFieldLeak]
         new AsyncTask<Void, Void, Object>() {
         ^
-D:\AI\Workspace\Projects\mipnote-oss\src\net\micode\notes\ui\NotesListActivity.java:941: Warning: This AsyncTask class should be static or leaks might occur (anonymous android.os.AsyncTask) [StaticFieldLeak]
+D:\AI\Workspace\Projects\mipnote-oss\src\net\micode\notes\ui\NotesListActivity.java:1303: Warning: This AsyncTask class should be static or leaks might occur (anonymous android.os.AsyncTask) [StaticFieldLeak]
         new AsyncTask<Void, Void, Object>() {
         ^
-D:\AI\Workspace\Projects\mipnote-oss\src\net\micode\notes\ui\NotesListActivity.java:990: Warning: This AsyncTask class should be static or leaks might occur (anonymous android.os.AsyncTask) [StaticFieldLeak]
+D:\AI\Workspace\Projects\mipnote-oss\src\net\micode\notes\ui\NotesListActivity.java:1352: Warning: This AsyncTask class should be static or leaks might occur (anonymous android.os.AsyncTask) [StaticFieldLeak]
         new AsyncTask<Void, Void, Object>() {
         ^
 D:\AI\Workspace\Projects\mipnote-oss\src\net\micode\notes\ui\TrashActivity.java:114: Warning: This AsyncTask class should be static or leaks might occur (anonymous android.os.AsyncTask) [StaticFieldLeak]
@@ -271,16 +260,16 @@ D:\AI\Workspace\Projects\mipnote-oss\src\net\micode\notes\ui\TrashActivity.java:
 
    ViewModel classes should never point to Views or non-application Contexts.
 
-D:\AI\Workspace\Projects\mipnote-oss\res\layout\note_edit.xml:256: Warning: This tag and its children can be replaced by one <TextView/> and a compound drawable [UseCompoundDrawables]
+D:\AI\Workspace\Projects\mipnote-oss\res\layout\note_edit.xml:267: Warning: This tag and its children can be replaced by one <TextView/> and a compound drawable [UseCompoundDrawables]
             <LinearLayout
              ~~~~~~~~~~~~
-D:\AI\Workspace\Projects\mipnote-oss\res\layout\note_edit.xml:294: Warning: This tag and its children can be replaced by one <TextView/> and a compound drawable [UseCompoundDrawables]
+D:\AI\Workspace\Projects\mipnote-oss\res\layout\note_edit.xml:305: Warning: This tag and its children can be replaced by one <TextView/> and a compound drawable [UseCompoundDrawables]
             <LinearLayout
              ~~~~~~~~~~~~
-D:\AI\Workspace\Projects\mipnote-oss\res\layout\note_edit.xml:332: Warning: This tag and its children can be replaced by one <TextView/> and a compound drawable [UseCompoundDrawables]
+D:\AI\Workspace\Projects\mipnote-oss\res\layout\note_edit.xml:343: Warning: This tag and its children can be replaced by one <TextView/> and a compound drawable [UseCompoundDrawables]
             <LinearLayout
              ~~~~~~~~~~~~
-D:\AI\Workspace\Projects\mipnote-oss\res\layout\note_edit.xml:370: Warning: This tag and its children can be replaced by one <TextView/> and a compound drawable [UseCompoundDrawables]
+D:\AI\Workspace\Projects\mipnote-oss\res\layout\note_edit.xml:381: Warning: This tag and its children can be replaced by one <TextView/> and a compound drawable [UseCompoundDrawables]
             <LinearLayout
              ~~~~~~~~~~~~
 
@@ -295,7 +284,7 @@ D:\AI\Workspace\Projects\mipnote-oss\res\layout\note_edit.xml:370: Warning: This
 
    There's a lint quickfix to perform this conversion in the Eclipse plugin.
 
-D:\AI\Workspace\Projects\mipnote-oss\src\net\micode\notes\ui\NotesListActivity.java:479: Warning: This Handler class should be static or leaks might occur (net.micode.notes.ui.NotesListActivity.BackgroundQueryHandler) [HandlerLeak]
+D:\AI\Workspace\Projects\mipnote-oss\src\net\micode\notes\ui\NotesListActivity.java:583: Warning: This Handler class should be static or leaks might occur (net.micode.notes.ui.NotesListActivity.BackgroundQueryHandler) [HandlerLeak]
     private final class BackgroundQueryHandler extends AsyncQueryHandler {
                         ~~~~~~~~~~~~~~~~~~~~~~
 
@@ -320,10 +309,10 @@ D:\AI\Workspace\Projects\mipnote-oss\src\net\micode\notes\gtask\remote\GTaskMana
    Integer.valueOf(42). This will typically use less memory because common
    integers such as 0 and 1 will share a single instance.
 
-D:\AI\Workspace\Projects\mipnote-oss\res\layout\note_edit.xml:128: Warning: Set android:baselineAligned="false" on this element for better performance [DisableBaselineAlignment]
+D:\AI\Workspace\Projects\mipnote-oss\res\layout\note_edit.xml:139: Warning: Set android:baselineAligned="false" on this element for better performance [DisableBaselineAlignment]
     <LinearLayout
      ~~~~~~~~~~~~
-D:\AI\Workspace\Projects\mipnote-oss\res\layout\note_edit.xml:242: Warning: Set android:baselineAligned="false" on this element for better performance [DisableBaselineAlignment]
+D:\AI\Workspace\Projects\mipnote-oss\res\layout\note_edit.xml:253: Warning: Set android:baselineAligned="false" on this element for better performance [DisableBaselineAlignment]
     <LinearLayout
      ~~~~~~~~~~~~
 
@@ -463,10 +452,10 @@ D:\AI\Workspace\Projects\mipnote-oss\res\values\strings.xml:198: Warning: The re
 D:\AI\Workspace\Projects\mipnote-oss\res\values\strings.xml:202: Warning: The resource R.string.button_delete appears to be unused [UnusedResources]
     <string name="button_delete">Delete</string>
             ~~~~~~~~~~~~~~~~~~~~
-D:\AI\Workspace\Projects\mipnote-oss\res\values\strings.xml:209: Warning: The resource R.string.search appears to be unused [UnusedResources]
+D:\AI\Workspace\Projects\mipnote-oss\res\values\strings.xml:214: Warning: The resource R.string.search appears to be unused [UnusedResources]
     <string name="search">Notes</string>
             ~~~~~~~~~~~~~
-D:\AI\Workspace\Projects\mipnote-oss\res\values\strings.xml:212: Warning: The resource R.plurals.search_results_title appears to be unused [UnusedResources]
+D:\AI\Workspace\Projects\mipnote-oss\res\values\strings.xml:217: Warning: The resource R.plurals.search_results_title appears to be unused [UnusedResources]
     <plurals name="search_results_title">
              ~~~~~~~~~~~~~~~~~~~~~~~~~~~
 D:\AI\Workspace\Projects\mipnote-oss\res\values\styles.xml:51: Warning: The resource R.style.HighlightTextAppearancePrimary appears to be unused [UnusedResources]
@@ -639,6 +628,9 @@ D:\AI\Workspace\Projects\mipnote-oss\res\layout\ai_settings.xml:47: Warning: Mis
 D:\AI\Workspace\Projects\mipnote-oss\res\layout\dialog_edit_text.xml:18: Warning: Missing autofillHints attribute [Autofill]
 <EditText
  ~~~~~~~~
+D:\AI\Workspace\Projects\mipnote-oss\res\layout\note_list.xml:52: Warning: Missing autofillHints attribute [Autofill]
+            <EditText
+             ~~~~~~~~
 
    Explanation for issues of type "Autofill":
    Specify an autofillHints attribute when targeting SDK version 26 or higher
@@ -660,7 +652,7 @@ D:\AI\Workspace\Projects\mipnote-oss\res\layout\dialog_edit_text.xml:18: Warning
 
    https://developer.android.com/guide/topics/text/autofill.html
 
-D:\AI\Workspace\Projects\mipnote-oss\res\values\strings.xml:211: Warning: The standard Android way to capitalize cancel is "Cancel" (tip: use @android:string/cancel instead) [ButtonCase]
+D:\AI\Workspace\Projects\mipnote-oss\res\values\strings.xml:216: Warning: The standard Android way to capitalize cancel is "Cancel" (tip: use @android:string/cancel instead) [ButtonCase]
     <string name="datetime_dialog_cancel">cancel</string>
                                           ~~~~~~
 
@@ -685,10 +677,10 @@ D:\AI\Workspace\Projects\mipnote-oss\build.gradle.kts:56: Warning: Use version c
 D:\AI\Workspace\Projects\mipnote-oss\src\net\micode\notes\ui\NoteEditText.java:170: Warning: Custom view NoteEditText overrides onTouchEvent but not performClick [ClickableViewAccessibility]
     public boolean onTouchEvent(MotionEvent event) {
                    ~~~~~~~~~~~~
-D:\AI\Workspace\Projects\mipnote-oss\src\net\micode\notes\ui\NotesListActivity.java:259: Warning: Custom view `Button` has setOnTouchListener called on it but does not override performClick [ClickableViewAccessibility]
+D:\AI\Workspace\Projects\mipnote-oss\src\net\micode\notes\ui\NotesListActivity.java:312: Warning: Custom view `Button` has setOnTouchListener called on it but does not override performClick [ClickableViewAccessibility]
         mAddNewNote.setOnTouchListener(new NewNoteOnTouchListener());
         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-D:\AI\Workspace\Projects\mipnote-oss\src\net\micode\notes\ui\NotesListActivity.java:409: Warning: NewNoteOnTouchListener#onTouch should call View#performClick when a click is detected [ClickableViewAccessibility]
+D:\AI\Workspace\Projects\mipnote-oss\src\net\micode\notes\ui\NotesListActivity.java:486: Warning: NewNoteOnTouchListener#onTouch should call View#performClick when a click is detected [ClickableViewAccessibility]
         public boolean onTouch(View v, MotionEvent event) {
                        ~~~~~~~
 
@@ -705,67 +697,67 @@ D:\AI\Workspace\Projects\mipnote-oss\res\layout\note_edit.xml:43: Warning: Missi
 D:\AI\Workspace\Projects\mipnote-oss\res\layout\note_edit.xml:59: Warning: Missing contentDescription attribute on image [ContentDescription]
             <ImageButton
              ~~~~~~~~~~~
-D:\AI\Workspace\Projects\mipnote-oss\res\layout\note_edit.xml:72: Warning: Missing contentDescription attribute on image [ContentDescription]
+D:\AI\Workspace\Projects\mipnote-oss\res\layout\note_edit.xml:83: Warning: Missing contentDescription attribute on image [ContentDescription]
             <ImageView
              ~~~~~~~~~
-D:\AI\Workspace\Projects\mipnote-oss\res\layout\note_edit.xml:114: Warning: Missing contentDescription attribute on image [ContentDescription]
+D:\AI\Workspace\Projects\mipnote-oss\res\layout\note_edit.xml:125: Warning: Missing contentDescription attribute on image [ContentDescription]
             <ImageView
              ~~~~~~~~~
-D:\AI\Workspace\Projects\mipnote-oss\res\layout\note_edit.xml:121: Warning: Missing contentDescription attribute on image [ContentDescription]
+D:\AI\Workspace\Projects\mipnote-oss\res\layout\note_edit.xml:132: Warning: Missing contentDescription attribute on image [ContentDescription]
     <ImageView
      ~~~~~~~~~
-D:\AI\Workspace\Projects\mipnote-oss\res\layout\note_edit.xml:143: Warning: Missing contentDescription attribute on image [ContentDescription]
+D:\AI\Workspace\Projects\mipnote-oss\res\layout\note_edit.xml:154: Warning: Missing contentDescription attribute on image [ContentDescription]
             <ImageView
              ~~~~~~~~~
-D:\AI\Workspace\Projects\mipnote-oss\res\layout\note_edit.xml:148: Warning: Missing contentDescription attribute on image [ContentDescription]
+D:\AI\Workspace\Projects\mipnote-oss\res\layout\note_edit.xml:159: Warning: Missing contentDescription attribute on image [ContentDescription]
             <ImageView
              ~~~~~~~~~
-D:\AI\Workspace\Projects\mipnote-oss\res\layout\note_edit.xml:164: Warning: Missing contentDescription attribute on image [ContentDescription]
+D:\AI\Workspace\Projects\mipnote-oss\res\layout\note_edit.xml:175: Warning: Missing contentDescription attribute on image [ContentDescription]
             <ImageView
              ~~~~~~~~~
-D:\AI\Workspace\Projects\mipnote-oss\res\layout\note_edit.xml:169: Warning: Missing contentDescription attribute on image [ContentDescription]
+D:\AI\Workspace\Projects\mipnote-oss\res\layout\note_edit.xml:180: Warning: Missing contentDescription attribute on image [ContentDescription]
             <ImageView
              ~~~~~~~~~
-D:\AI\Workspace\Projects\mipnote-oss\res\layout\note_edit.xml:185: Warning: Missing contentDescription attribute on image [ContentDescription]
+D:\AI\Workspace\Projects\mipnote-oss\res\layout\note_edit.xml:196: Warning: Missing contentDescription attribute on image [ContentDescription]
             <ImageView
              ~~~~~~~~~
-D:\AI\Workspace\Projects\mipnote-oss\res\layout\note_edit.xml:190: Warning: Missing contentDescription attribute on image [ContentDescription]
+D:\AI\Workspace\Projects\mipnote-oss\res\layout\note_edit.xml:201: Warning: Missing contentDescription attribute on image [ContentDescription]
             <ImageView
              ~~~~~~~~~
-D:\AI\Workspace\Projects\mipnote-oss\res\layout\note_edit.xml:206: Warning: Missing contentDescription attribute on image [ContentDescription]
+D:\AI\Workspace\Projects\mipnote-oss\res\layout\note_edit.xml:217: Warning: Missing contentDescription attribute on image [ContentDescription]
             <ImageView
              ~~~~~~~~~
-D:\AI\Workspace\Projects\mipnote-oss\res\layout\note_edit.xml:211: Warning: Missing contentDescription attribute on image [ContentDescription]
+D:\AI\Workspace\Projects\mipnote-oss\res\layout\note_edit.xml:222: Warning: Missing contentDescription attribute on image [ContentDescription]
             <ImageView
              ~~~~~~~~~
-D:\AI\Workspace\Projects\mipnote-oss\res\layout\note_edit.xml:226: Warning: Missing contentDescription attribute on image [ContentDescription]
+D:\AI\Workspace\Projects\mipnote-oss\res\layout\note_edit.xml:237: Warning: Missing contentDescription attribute on image [ContentDescription]
             <ImageView
              ~~~~~~~~~
-D:\AI\Workspace\Projects\mipnote-oss\res\layout\note_edit.xml:231: Warning: Missing contentDescription attribute on image [ContentDescription]
+D:\AI\Workspace\Projects\mipnote-oss\res\layout\note_edit.xml:242: Warning: Missing contentDescription attribute on image [ContentDescription]
             <ImageView
              ~~~~~~~~~
-D:\AI\Workspace\Projects\mipnote-oss\res\layout\note_edit.xml:263: Warning: Missing contentDescription attribute on image [ContentDescription]
+D:\AI\Workspace\Projects\mipnote-oss\res\layout\note_edit.xml:274: Warning: Missing contentDescription attribute on image [ContentDescription]
                 <ImageView
                  ~~~~~~~~~
-D:\AI\Workspace\Projects\mipnote-oss\res\layout\note_edit.xml:276: Warning: Missing contentDescription attribute on image [ContentDescription]
+D:\AI\Workspace\Projects\mipnote-oss\res\layout\note_edit.xml:287: Warning: Missing contentDescription attribute on image [ContentDescription]
             <ImageView
              ~~~~~~~~~
-D:\AI\Workspace\Projects\mipnote-oss\res\layout\note_edit.xml:301: Warning: Missing contentDescription attribute on image [ContentDescription]
+D:\AI\Workspace\Projects\mipnote-oss\res\layout\note_edit.xml:312: Warning: Missing contentDescription attribute on image [ContentDescription]
                 <ImageView
                  ~~~~~~~~~
-D:\AI\Workspace\Projects\mipnote-oss\res\layout\note_edit.xml:314: Warning: Missing contentDescription attribute on image [ContentDescription]
+D:\AI\Workspace\Projects\mipnote-oss\res\layout\note_edit.xml:325: Warning: Missing contentDescription attribute on image [ContentDescription]
             <ImageView
              ~~~~~~~~~
-D:\AI\Workspace\Projects\mipnote-oss\res\layout\note_edit.xml:339: Warning: Missing contentDescription attribute on image [ContentDescription]
+D:\AI\Workspace\Projects\mipnote-oss\res\layout\note_edit.xml:350: Warning: Missing contentDescription attribute on image [ContentDescription]
                 <ImageView
                  ~~~~~~~~~
-D:\AI\Workspace\Projects\mipnote-oss\res\layout\note_edit.xml:352: Warning: Missing contentDescription attribute on image [ContentDescription]
+D:\AI\Workspace\Projects\mipnote-oss\res\layout\note_edit.xml:363: Warning: Missing contentDescription attribute on image [ContentDescription]
             <ImageView
              ~~~~~~~~~
-D:\AI\Workspace\Projects\mipnote-oss\res\layout\note_edit.xml:377: Warning: Missing contentDescription attribute on image [ContentDescription]
+D:\AI\Workspace\Projects\mipnote-oss\res\layout\note_edit.xml:388: Warning: Missing contentDescription attribute on image [ContentDescription]
                 <ImageView
                  ~~~~~~~~~
-D:\AI\Workspace\Projects\mipnote-oss\res\layout\note_edit.xml:390: Warning: Missing contentDescription attribute on image [ContentDescription]
+D:\AI\Workspace\Projects\mipnote-oss\res\layout\note_edit.xml:401: Warning: Missing contentDescription attribute on image [ContentDescription]
             <ImageView
              ~~~~~~~~~
 D:\AI\Workspace\Projects\mipnote-oss\res\layout\note_item.xml:50: Warning: Missing contentDescription attribute on image [ContentDescription]
@@ -862,70 +854,70 @@ D:\AI\Workspace\Projects\mipnote-oss\res\layout\note_edit.xml:55: Warning: Consi
 D:\AI\Workspace\Projects\mipnote-oss\res\layout\note_edit.xml:56: Warning: Consider replacing android:layout_marginRight with android:layout_marginEnd="8dip" to better support right-to-left layouts [RtlHardcoded]
                 android:layout_marginRight="8dip"
                 ~~~~~~~~~~~~~~~~~~~~~~~~~~
-D:\AI\Workspace\Projects\mipnote-oss\res\layout\note_edit.xml:83: Warning: Use "start" instead of "left" to ensure correct behavior in right-to-left locales [RtlHardcoded]
+D:\AI\Workspace\Projects\mipnote-oss\res\layout\note_edit.xml:94: Warning: Use "start" instead of "left" to ensure correct behavior in right-to-left locales [RtlHardcoded]
                 android:layout_gravity="left|top"
                                         ~~~~~~~~
-D:\AI\Workspace\Projects\mipnote-oss\res\layout\note_edit.xml:95: Warning: Use "start" instead of "left" to ensure correct behavior in right-to-left locales [RtlHardcoded]
+D:\AI\Workspace\Projects\mipnote-oss\res\layout\note_edit.xml:106: Warning: Use "start" instead of "left" to ensure correct behavior in right-to-left locales [RtlHardcoded]
                         android:gravity="left|top"
                                          ~~~~~~~~
-D:\AI\Workspace\Projects\mipnote-oss\res\layout\note_edit.xml:109: Warning: Consider replacing android:layout_marginLeft with android:layout_marginStart="-10dip" to better support right-to-left layouts [RtlHardcoded]
+D:\AI\Workspace\Projects\mipnote-oss\res\layout\note_edit.xml:120: Warning: Consider replacing android:layout_marginLeft with android:layout_marginStart="-10dip" to better support right-to-left layouts [RtlHardcoded]
                         android:layout_marginLeft="-10dip"
                         ~~~~~~~~~~~~~~~~~~~~~~~~~
-D:\AI\Workspace\Projects\mipnote-oss\res\layout\note_edit.xml:126: Warning: Use "end" instead of "right" to ensure correct behavior in right-to-left locales [RtlHardcoded]
+D:\AI\Workspace\Projects\mipnote-oss\res\layout\note_edit.xml:137: Warning: Use "end" instead of "right" to ensure correct behavior in right-to-left locales [RtlHardcoded]
         android:layout_gravity="top|right" />
                                 ~~~~~~~~~
-D:\AI\Workspace\Projects\mipnote-oss\res\layout\note_edit.xml:134: Warning: Consider replacing android:layout_marginRight with android:layout_marginEnd="8dip" to better support right-to-left layouts [RtlHardcoded]
+D:\AI\Workspace\Projects\mipnote-oss\res\layout\note_edit.xml:145: Warning: Consider replacing android:layout_marginRight with android:layout_marginEnd="8dip" to better support right-to-left layouts [RtlHardcoded]
         android:layout_marginRight="8dip"
         ~~~~~~~~~~~~~~~~~~~~~~~~~~
-D:\AI\Workspace\Projects\mipnote-oss\res\layout\note_edit.xml:135: Warning: Use "end" instead of "right" to ensure correct behavior in right-to-left locales [RtlHardcoded]
+D:\AI\Workspace\Projects\mipnote-oss\res\layout\note_edit.xml:146: Warning: Use "end" instead of "right" to ensure correct behavior in right-to-left locales [RtlHardcoded]
         android:layout_gravity="top|right"
                                 ~~~~~~~~~
-D:\AI\Workspace\Projects\mipnote-oss\res\layout\note_edit.xml:152: Warning: Use "end" instead of "right" to ensure correct behavior in right-to-left locales [RtlHardcoded]
+D:\AI\Workspace\Projects\mipnote-oss\res\layout\note_edit.xml:163: Warning: Use "end" instead of "right" to ensure correct behavior in right-to-left locales [RtlHardcoded]
                 android:layout_gravity="bottom|right"
                                         ~~~~~~~~~~~~
-D:\AI\Workspace\Projects\mipnote-oss\res\layout\note_edit.xml:153: Warning: Consider replacing android:layout_marginRight with android:layout_marginEnd="5dip" to better support right-to-left layouts [RtlHardcoded]
+D:\AI\Workspace\Projects\mipnote-oss\res\layout\note_edit.xml:164: Warning: Consider replacing android:layout_marginRight with android:layout_marginEnd="5dip" to better support right-to-left layouts [RtlHardcoded]
                 android:layout_marginRight="5dip"
                 ~~~~~~~~~~~~~~~~~~~~~~~~~~
-D:\AI\Workspace\Projects\mipnote-oss\res\layout\note_edit.xml:173: Warning: Use "end" instead of "right" to ensure correct behavior in right-to-left locales [RtlHardcoded]
+D:\AI\Workspace\Projects\mipnote-oss\res\layout\note_edit.xml:184: Warning: Use "end" instead of "right" to ensure correct behavior in right-to-left locales [RtlHardcoded]
                 android:layout_gravity="bottom|right"
                                         ~~~~~~~~~~~~
-D:\AI\Workspace\Projects\mipnote-oss\res\layout\note_edit.xml:176: Warning: Consider replacing android:layout_marginRight with android:layout_marginEnd="3dip" to better support right-to-left layouts [RtlHardcoded]
+D:\AI\Workspace\Projects\mipnote-oss\res\layout\note_edit.xml:187: Warning: Consider replacing android:layout_marginRight with android:layout_marginEnd="3dip" to better support right-to-left layouts [RtlHardcoded]
                 android:layout_marginRight="3dip"
                 ~~~~~~~~~~~~~~~~~~~~~~~~~~
-D:\AI\Workspace\Projects\mipnote-oss\res\layout\note_edit.xml:194: Warning: Use "end" instead of "right" to ensure correct behavior in right-to-left locales [RtlHardcoded]
+D:\AI\Workspace\Projects\mipnote-oss\res\layout\note_edit.xml:205: Warning: Use "end" instead of "right" to ensure correct behavior in right-to-left locales [RtlHardcoded]
                 android:layout_gravity="bottom|right"
                                         ~~~~~~~~~~~~
-D:\AI\Workspace\Projects\mipnote-oss\res\layout\note_edit.xml:197: Warning: Consider replacing android:layout_marginRight with android:layout_marginEnd="2dip" to better support right-to-left layouts [RtlHardcoded]
+D:\AI\Workspace\Projects\mipnote-oss\res\layout\note_edit.xml:208: Warning: Consider replacing android:layout_marginRight with android:layout_marginEnd="2dip" to better support right-to-left layouts [RtlHardcoded]
                 android:layout_marginRight="2dip"
                 ~~~~~~~~~~~~~~~~~~~~~~~~~~
-D:\AI\Workspace\Projects\mipnote-oss\res\layout\note_edit.xml:215: Warning: Use "end" instead of "right" to ensure correct behavior in right-to-left locales [RtlHardcoded]
+D:\AI\Workspace\Projects\mipnote-oss\res\layout\note_edit.xml:226: Warning: Use "end" instead of "right" to ensure correct behavior in right-to-left locales [RtlHardcoded]
                 android:layout_gravity="bottom|right"
                                         ~~~~~~~~~~~~
-D:\AI\Workspace\Projects\mipnote-oss\res\layout\note_edit.xml:235: Warning: Use "end" instead of "right" to ensure correct behavior in right-to-left locales [RtlHardcoded]
+D:\AI\Workspace\Projects\mipnote-oss\res\layout\note_edit.xml:246: Warning: Use "end" instead of "right" to ensure correct behavior in right-to-left locales [RtlHardcoded]
                 android:layout_gravity="bottom|right"
                                         ~~~~~~~~~~~~
-D:\AI\Workspace\Projects\mipnote-oss\res\layout\note_edit.xml:280: Warning: Use "end" instead of "right" to ensure correct behavior in right-to-left locales [RtlHardcoded]
+D:\AI\Workspace\Projects\mipnote-oss\res\layout\note_edit.xml:291: Warning: Use "end" instead of "right" to ensure correct behavior in right-to-left locales [RtlHardcoded]
                 android:layout_gravity="bottom|right"
                                         ~~~~~~~~~~~~
-D:\AI\Workspace\Projects\mipnote-oss\res\layout\note_edit.xml:281: Warning: Consider replacing android:layout_marginRight with android:layout_marginEnd="6dip" to better support right-to-left layouts [RtlHardcoded]
+D:\AI\Workspace\Projects\mipnote-oss\res\layout\note_edit.xml:292: Warning: Consider replacing android:layout_marginRight with android:layout_marginEnd="6dip" to better support right-to-left layouts [RtlHardcoded]
                 android:layout_marginRight="6dip"
                 ~~~~~~~~~~~~~~~~~~~~~~~~~~
-D:\AI\Workspace\Projects\mipnote-oss\res\layout\note_edit.xml:318: Warning: Use "end" instead of "right" to ensure correct behavior in right-to-left locales [RtlHardcoded]
+D:\AI\Workspace\Projects\mipnote-oss\res\layout\note_edit.xml:329: Warning: Use "end" instead of "right" to ensure correct behavior in right-to-left locales [RtlHardcoded]
                 android:layout_gravity="bottom|right"
                                         ~~~~~~~~~~~~
-D:\AI\Workspace\Projects\mipnote-oss\res\layout\note_edit.xml:321: Warning: Consider replacing android:layout_marginRight with android:layout_marginEnd="6dip" to better support right-to-left layouts [RtlHardcoded]
+D:\AI\Workspace\Projects\mipnote-oss\res\layout\note_edit.xml:332: Warning: Consider replacing android:layout_marginRight with android:layout_marginEnd="6dip" to better support right-to-left layouts [RtlHardcoded]
                 android:layout_marginRight="6dip"
                 ~~~~~~~~~~~~~~~~~~~~~~~~~~
-D:\AI\Workspace\Projects\mipnote-oss\res\layout\note_edit.xml:356: Warning: Use "end" instead of "right" to ensure correct behavior in right-to-left locales [RtlHardcoded]
+D:\AI\Workspace\Projects\mipnote-oss\res\layout\note_edit.xml:367: Warning: Use "end" instead of "right" to ensure correct behavior in right-to-left locales [RtlHardcoded]
                 android:layout_gravity="bottom|right"
                                         ~~~~~~~~~~~~
-D:\AI\Workspace\Projects\mipnote-oss\res\layout\note_edit.xml:359: Warning: Consider replacing android:layout_marginRight with android:layout_marginEnd="6dip" to better support right-to-left layouts [RtlHardcoded]
+D:\AI\Workspace\Projects\mipnote-oss\res\layout\note_edit.xml:370: Warning: Consider replacing android:layout_marginRight with android:layout_marginEnd="6dip" to better support right-to-left layouts [RtlHardcoded]
                 android:layout_marginRight="6dip"
                 ~~~~~~~~~~~~~~~~~~~~~~~~~~
-D:\AI\Workspace\Projects\mipnote-oss\res\layout\note_edit.xml:394: Warning: Use "end" instead of "right" to ensure correct behavior in right-to-left locales [RtlHardcoded]
+D:\AI\Workspace\Projects\mipnote-oss\res\layout\note_edit.xml:405: Warning: Use "end" instead of "right" to ensure correct behavior in right-to-left locales [RtlHardcoded]
                 android:layout_gravity="bottom|right"
                                         ~~~~~~~~~~~~
-D:\AI\Workspace\Projects\mipnote-oss\res\layout\note_edit.xml:397: Warning: Consider replacing android:layout_marginRight with android:layout_marginEnd="6dip" to better support right-to-left layouts [RtlHardcoded]
+D:\AI\Workspace\Projects\mipnote-oss\res\layout\note_edit.xml:408: Warning: Consider replacing android:layout_marginRight with android:layout_marginEnd="6dip" to better support right-to-left layouts [RtlHardcoded]
                 android:layout_marginRight="6dip"
                 ~~~~~~~~~~~~~~~~~~~~~~~~~~
 D:\AI\Workspace\Projects\mipnote-oss\res\layout\note_edit_list_item.xml:29: Warning: Use "start" instead of "left" to ensure correct behavior in right-to-left locales [RtlHardcoded]
@@ -937,6 +929,12 @@ D:\AI\Workspace\Projects\mipnote-oss\res\layout\note_item.xml:55: Warning: Consi
 D:\AI\Workspace\Projects\mipnote-oss\res\layout\note_item.xml:87: Warning: Use "end" instead of "right" to ensure correct behavior in right-to-left locales [RtlHardcoded]
         android:layout_gravity="top|right"/>
                                 ~~~~~~~~~
+D:\AI\Workspace\Projects\mipnote-oss\res\layout\note_list.xml:48: Warning: Consider replacing android:paddingLeft with android:paddingStart="12dip" to better support right-to-left layouts [RtlHardcoded]
+            android:paddingLeft="12dip"
+            ~~~~~~~~~~~~~~~~~~~
+D:\AI\Workspace\Projects\mipnote-oss\res\layout\note_list.xml:49: Warning: Consider replacing android:paddingRight with android:paddingEnd="4dip" to better support right-to-left layouts [RtlHardcoded]
+            android:paddingRight="4dip"
+            ~~~~~~~~~~~~~~~~~~~~
 D:\AI\Workspace\Projects\mipnote-oss\res\layout\note_list_dropdown_menu.xml:28: Warning: Use "start" instead of "left" to ensure correct behavior in right-to-left locales [RtlHardcoded]
             android:gravity="left|center_vertical"
                              ~~~~~~~~~~~~~~~~~~~~
@@ -960,4 +958,4 @@ D:\AI\Workspace\Projects\mipnote-oss\res\layout\note_list_dropdown_menu.xml:28: 
    the left bitmask. Therefore, you can use gravity="start" rather than
    gravity="left|start".)
 
-0 errors, 178 warnings
+0 errors, 180 warnings

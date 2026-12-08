@@ -129,16 +129,27 @@ UI（列表/编辑）
 维护代码量：9 项共 3,451 行新增、1,068 行删除，受影响 4,519 行、33 个文件
 （`docs/analysis/maintenance_stats.md`）。
 
+组员在各自分支完成 2 项拓展功能，12-01 合并进 develop：
+
+| 成员 | 功能 | 描述 | 代码量（src，Java） | 单测 |
+|---|---|---|---|---|
+| 刘嘉 | 标签系统与站内搜索 | 便签打标签、按标签筛选列表；关键词全局搜索（相关度优先）与搜索历史面板 | +1,180 / −10 行，5 个新类 | 29 条 |
+| 罗奕峰 | 正文统计与列表排序 | 编辑页一键统计字符（含/不含空白）与非空行数；列表按编辑或创建时间四向排序 | +153 / −6 行，2 个新类 | 9 条 |
+
 ### 3.2 开源软件维护所产生的设计
 
 维护不改变原始分层，在原有包内扩展：
 
 - `data`：新增 `ProviderSql`（纯 Java，可单测的 SQL 构造器）；修改 `NotesProvider`；
-  `NotesDatabaseHelper` 升级链延伸到 v6（v5 加 `pinned`、v6 加 `repeat_rule`）。
+  `NotesDatabaseHelper` 升级链延伸到 v7（v5 加 `pinned`、v6 加 `repeat_rule`、
+  v7 加 `tag` / `note_tag` 两张标签表）。成员功能在 data 包内新增 `TagStore`（标签读写）、
+  `TagSql`（标签筛选条件）、`NoteListSort`（排序枚举）。
 - `tool`：新增 `BackupNote`、`NoteBackupCodec`（备份编解码）、`ReminderScheduler`、
   `ReminderNotifier`（提醒调度与通知）、`ReminderRepeats`（重复规则计算，纯 Java）、
   `AiAnalysis`/`AiClient`/`AiResultParser`/`AiSettings`/`LocalNoteAnalyzer`（AI 分析链路），
-  重写 `BackupUtils`。
+  重写 `BackupUtils`。成员功能在 tool 包内新增 `TagNames`（标签名解析）、
+  `NoteSearchSql`（搜索条件与相关度排序）、`SearchHistory`（搜索历史，SharedPreferences）、
+  `NoteTextStatistics`（正文统计，纯 Java）。
 - `ui`：新增 `TrashActivity`（回收站）、`AiSettingsActivity`（AI 配置）、
   `ThemeHelper`（三态主题的应用与切换）；重构 `NoteEditActivity` 的提醒与 AI 入口；
   列表页新增备份/恢复/回收站/置顶菜单，设置页新增深色模式选项。
@@ -163,22 +174,27 @@ UI（列表/编辑）
 | M9 提醒重复 | 310 | 18 | 328 | 7 |
 | 合计 | 3,451 | 1,068 | 4,519 | 33 |
 
-新增 15 个类、1,259 行代码，类内注释 417 行（注释率 33%）。
+新增 15 个类、1,259 行代码，类内注释 417 行（注释率 33%）；成员功能另新增
+7 个类、1,333 行代码（+1,333 / −16，含资源与测试文件共 +1,921 / −16）。
 维护代码的质量检查：
 
-- **单元测试**：40 条 JVM 单测全部通过（`ProviderSqlTest` 7、`NoteBackupCodecTest` 9、
-  `AiResultParserTest` 8、`LocalNoteAnalyzerTest` 8、`ReminderRepeatsTest` 8），覆盖
-  SQL 构造、备份编解码、AI 结果解析、离线分析与重复规则五个纯逻辑模块。
+- **单元测试**：78 条 JVM 单测全部通过。维护相关 40 条（`ProviderSqlTest` 7、
+  `NoteBackupCodecTest` 9、`AiResultParserTest` 8、`LocalNoteAnalyzerTest` 8、
+  `ReminderRepeatsTest` 8），覆盖 SQL 构造、备份编解码、AI 结果解析、离线分析与
+  重复规则五个纯逻辑模块；成员功能 38 条（`TagSqlTest` 6、`TagNamesTest` 8、
+  `NoteSearchSqlTest` 8、`SearchHistoryTest` 7、`NoteListSortTest` 3、
+  `NoteTextStatisticsTest` 6）。
 - **Android Lint**（AGP 9.0，`lintDebug`）：首轮 180 个问题（6 Error / 174 Warning），
-  修复 6 个 Error 后为 0 Error / 174 Warning；9 项维护全部完成后重扫为
-  0 Error / 178 Warning（M7–M9 新增 4 条资源与国际化类 Warning）。
+  修复 6 个 Error 后为 0 Error / 174 Warning；9 项维护全部完成后为
+  0 Error / 178 Warning（M7–M9 新增 4 条）；成员功能合并后重扫为
+  0 Error / 180 Warning。
   3 个 Error 是原始代码遗留（`-View.VISIBLE` 异常写法、布局缺 orientation、
   4 条字符串缺中文翻译），已在维护中修复；剩余 Warning 以资源与国际化建议为主
   （`docs/analysis/lint/`）。
-- **SonarQube**（Community Build 26.11，9 项维护完成后重扫）：维护后 42 个问题
+- **SonarQube**（Community Build 26.11，12-08 合并后重扫）：维护后代码 42 个问题
   （漏洞 40、Bug 2、坏味道 0），安全性评级由原始代码的 D 升到 C；与原始代码对比
-  注释密度 5.1% → 21.4%、漏洞 51 → 40，两个 CRITICAL（S5322/S5324）随维护修复消失
-  （`docs/analysis/sonar/`）。
+  注释密度 5.1% → 20.8%（60 文件 / 90 类）、漏洞 51 → 40、重复行密度 2.9% → 2.1%，
+  两个 CRITICAL（S5322/S5324）随维护修复消失（`docs/analysis/sonar/`）。
 
 ### 3.4 维护后的软件原型
 
@@ -202,10 +218,15 @@ UI（列表/编辑）
 | 置顶列表 | `logs/m8_pinned_list.png` | M8 置顶便签带图钉标记、排序靠前 |
 | 重复方式 | `logs/m9_repeat_dialog.png` | M9 每天/每周/工作日三档选择 |
 | 重复触发 | `logs/m9_fired_notification.png` | 到点通知后自动推进下一次 |
+| 标签编辑 | `logs/m10_tag_edit.png` | 编辑页勾选 Work/Study，标签显示在日期下方 |
+| 列表排序 | `logs/m11_sort_dialog.png` | 四向排序对话框，切换后列表顺序即时变化 |
+| 正文统计 | `logs/m12_statistics.png` | 字符数（含/不含空白）与非空行数统计 |
+| 搜索历史 | `logs/m13_search_history.png` | 关键词实时过滤；清空后显示历史面板 |
 
 完整操作流程：新建便签 → 输入正文 → 设置提醒（可加重复规则）→ 到点收到通知 →
 删除便签（进回收站）→ 从回收站恢复 → 导出 txt / 备份 JSON → 从 JSON 恢复 →
-AI 摘要与待办提取 → 切换深色模式 → 置顶便签。每一步均以截图记录，异常场景
+AI 摘要与待办提取 → 切换深色模式 → 置顶便签 → 打标签按标签筛选 → 搜索关键词 →
+正文统计 → 切换排序。每一步均以截图记录，异常场景
 （坏 JSON、空备份、重复提醒在改系统时间后的重复触发）单独留证。
 
 ## 4 实践收获和体会
@@ -224,8 +245,9 @@ PendingIntent 可变性、通知渠道、精确闹钟、分区存储，每一项
 近几年新增的硬性要求，逐项修复的过程基本覆盖了 Android 应用兼容适配的主要知识点。
 
 **测试是维护的安全网。** 把 SQL 构造、备份编解码、AI 结果解析、离线分析与
-重复规则五块纯逻辑抽成不依赖 Android 框架的类后，40 条 JVM 单测可以在秒级
-给出反馈；后续改动的回归成本大幅下降。
+重复规则五块纯逻辑抽成不依赖 Android 框架的类后，JVM 单测可以在秒级
+给出反馈；成员功能同样按这个思路补了 38 条测试，全工程 78 条 JVM 单测
+把后续改动的回归成本压得很低。
 
 **分工与接口先行。** 三人并行时先约定接口（类名、方法签名、数据格式），
 各自实现再合并，冲突和返工明显减少。
