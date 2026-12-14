@@ -1,13 +1,13 @@
 # 开源软件质量分析报告
 
 > 分析对象：MiCode/Notes（小米便签）原始代码，提交 `81a6602`
-> 状态：初稿完成（四章齐，待通读定稿）
+> 状态：定稿（四章齐，2026-12-14 复核）
 
 ## 1 待分析开源软件概述
 
 小米便签（MiCode/Notes）是小米开源的 Android 便签应用，采用 Java 编写，基于
 Eclipse ADT 工程结构（`src/`、`res/`、`AndroidManifest.xml` 位于仓库根目录）。
-原始代码共 39 个 Java 文件、10,001 行，组织为 7 个包：
+原始代码共 39 个 Java 文件、10,001 行，组织为 8 个 Java 包（6 个一级包，gtask 下含 data/remote/exception 三个子包）：
 
 | 包 | 类数/行数 | 主要职责 |
 |---|---|---|
@@ -152,12 +152,13 @@ Google Tasks 云同步。工程不含构建脚本、不含任何测试代码、�
 | 项目 | 扫描对象 | 提交 |
 |---|---|---|
 | `micode-notes-base` | 原始代码（39 文件） | `1098a1e` |
-| `micode-notes` | 维护后代码（53 文件） | `572779b` |
+| `micode-notes` | 维护后代码（9 项维护完成时，53 文件） | `10b0a06` |
 
 工具：SonarQube Community Build 26.11.0 + SonarScanner CLI 8.5.0，
-规则集为内置 Sonar way（Java），JDK 21，2026-11-24 在 9 项维护全部完成后重扫，
-原始输出存于 `docs/analysis/sonar/`（`measures_base.json`、`measures_after.json`、
-`summary.md`），扫描脚本 `tools/scan_sonar.py`。
+规则集为内置 Sonar way（Java），JDK 21。扫描两个时点：9 项维护完成时（2026-11-24，
+53 文件）与成员功能合并后（2026-12-08，60 文件）。当前 `docs/analysis/sonar/`
+保存 12-08 最终结果（`measures_base.json`、`measures_after.json`、`summary.md`），
+11-24 版本见 git 提交 `134debb`；扫描脚本 `tools/scan_sonar.py`。
 
 ### 4.2 原始代码的扫描结果
 
@@ -195,7 +196,7 @@ Google Tasks 云同步。工程不含构建脚本、不含任何测试代码、�
 
 口径说明：Sonar 的「类」计数包含内部类与匿名类，与新增源文件数（维护 15 个 + 成员
 分支 7 个）不是同一口径；文件数 39 → 60 是 `src/` 下的 `.java` 源文件。「维护后」列
-为 12-08 成员分支合并后的最终代码；只统计 9 项维护时为 53 文件 / 82 类 / 9,014 行 /
+为 12-01 成员分支合并、12-08 重扫后的最终代码；只统计 9 项维护时为 53 文件 / 82 类 / 9,014 行 /
 注释密度 21.4%，成员功能合入后注释基数扩大，密度回落到 20.8%，仍远高于原始的 5.1%。
 
 变化的主要原因：

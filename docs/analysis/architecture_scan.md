@@ -7,7 +7,7 @@
 
 | 包（类数/行数） | 职责 |
 |---|---|
-| `data`（4/1019） | `Notes` 常量与 Uri 契约；`NotesProvider` ContentProvider CRUD/搜索；`NotesDatabaseHelper` SQLite 建表/9 个触发器/v1→v4 升级；`Contact` 号码查联系人 |
+| `data`（4/1019） | `Notes` 常量与 Uri 契约；`NotesProvider` ContentProvider CRUD/搜索；`NotesDatabaseHelper` SQLite 建表/10 个触发器/v1→v4 升级；`Contact` 号码查联系人 |
 | `gtask/data`（6/1571） | `Node`/`Task`/`TaskList`/`MetaData`/`SqlData`/`SqlNote`，Google Tasks 同步节点与 JSON↔SQL 映射 |
 | `gtask/remote`（4/1636） | `GTaskClient` HTTP+登录；`GTaskManager` 双向同步状态机（800 行）；`GTaskASyncTask` AsyncTask+通知；`GTaskSyncService` Service 入口 |
 | `gtask/exception`（2/66） | 同步异常分类 |

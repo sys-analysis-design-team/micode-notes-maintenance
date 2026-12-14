@@ -134,7 +134,7 @@ def cover(d: Deck) -> None:
 def arch_page(d: Deck) -> None:
     s = d.slide(WHITE)
     header(d, s, "01 背景", "原始功能与核心架构")
-    kicker(d, s, X0, 1.86, "原始包结构：7 个包 / 39 个文件 / 10,001 行", w=7.6)
+    kicker(d, s, X0, 1.86, "原始包结构：8 个 Java 包 / 39 个文件 / 10,001 行", w=7.6)
     d.picture(s, str(ASSETS / "package_original.png"), X0, 2.22, w=7.55)
     kicker(d, s, X0, 5.16, "核心数据链", w=4.0)
     d.rect(s, X0, 5.5, 7.55, 1.28, fill=PANEL, line=LINE_LIGHT, lw=0.75,
@@ -394,7 +394,7 @@ def closeout_page(d: Deck) -> None:
            "gtask 退役包 36 个旧问题保留未修；Lint 剩余 180 个资源类 Warning 未逐条处理；"
            "AI 仅支持 OpenAI 兼容接口。\n"
            "9 项维护 +3,451 / −1,068 行、33 个文件；成员功能 +1,333 / −16 行；"
-           "develop 领先 master 32 个提交；报告、UML、扫描原始数据随交付包提供。",
+           "develop 领先 master 33 个提交；报告、UML、扫描原始数据随交付包提供。",
            size=10, color=MUTED, font=SANS, line_spacing=1.35)
     d.text(s, X0, 6.38, 8.0, 0.4, "谢谢，请老师提问", size=15, color=BLUE,
            font=SERIF)

@@ -1,7 +1,7 @@
 # 开源软件泛读、标注和维护报告
 
 > 项目：MiCode/Notes（小米便签）
-> 状态：初稿完成（五章齐，第 5 章可再按实际使用补充）
+> 状态：定稿（五章齐，2026-12-14 复核）
 > 小组：袁晨昕（组长）、刘嘉、罗奕峰
 
 ## 1 开源软件的代码泛读
@@ -15,7 +15,7 @@
    可设置字号与背景色；列表按修改时间排序，支持多选批量删除与移动。
 2. **文件夹管理**：新建、重命名、删除文件夹；便签可在文件夹间移动；
    文件夹项显示便签数量与摘要。
-3. **搜索**：按标题与正文摘要进行全文搜索，结果高亮显示。
+3. **搜索**：按正文摘要进行全文搜索，结果高亮显示。
 4. **提醒**：为便签设置提醒时间，到点弹出闹钟提醒；支持修改与取消提醒。
 5. **桌面微件**：提供 2x2 与 4x4 两种尺寸，绑定某条便签后在桌面显示摘要，
    点击进入编辑，正文修改后微件同步刷新。
@@ -23,7 +23,7 @@
 7. **数据导出**：把全部文本便签导出为 TXT 文件。
 8. **云同步**：通过 Google Tasks 协议在本地便签与云端任务之间双向同步
    （原功能，Google 已关闭该端点，维护版将其退役）。
-9. **设置**：默认文件夹、列表字体大小、联系人同步开关、关于信息。
+9. **设置**：Google 账号同步（原版；维护版已退役）与随机背景色开关（维护版另有深色模式三态）。
 
 用例模型：使用者（本地用户）与系统闹钟、桌面微件、联系人库、云端任务服务
 四类外部参与者交互；用例包括上表 9 组功能，其中「提醒」与「微件」依赖系统
@@ -31,7 +31,7 @@
 
 ### 1.2 开源软件的软件架构及各个包的作用
 
-原始代码 39 个 Java 文件、10,001 行，按职责组织为 7 个包：
+原始代码 39 个 Java 文件、10,001 行，按职责组织为 8 个 Java 包（6 个一级包，gtask 下含 data/remote/exception 三个子包）：
 
 | 包 | 类数/行数 | 作用 |
 |---|---|---|
@@ -67,14 +67,14 @@ UI（列表/编辑）
 | 1 | 新建便签 | `NotesListActivity`、`NoteEditActivity`、`WorkingNote` | `createNewNote`、`onCreate`、`createEmptyNote` |
 | 2 | 编辑与保存 | `NoteEditActivity`、`WorkingNote`、`Note`、`NotesProvider` | `onPause`、`saveNote`、`commit`、`insert`/`update` |
 | 3 | 便签列表 | `NotesListActivity`、`NotesListAdapter`、`NotesListItem`、`NoteItemData` | `startAsyncNotesListQuery`、`getView`、`getSnippet` |
-| 4 | 搜索 | `NotesListActivity`、`NotesProvider` | `onSearchRequested`、`search` |
-| 5 | 文件夹管理 | `NotesListActivity`、`FoldersListAdapter`、`DataUtils`、`NotesProvider` | `onMenuItemClick`、`moveNotesToFolder`、`delete` |
+| 4 | 搜索 | `NotesListActivity`、`NotesProvider` | `onSearchRequested`、`query`（`URI_SEARCH` 分支） |
+| 5 | 文件夹管理 | `NotesListActivity`、`FoldersListAdapter`、`DataUtils`、`NotesProvider` | `onMenuItemClick`、`batchMoveToFolder`（单条 `moveNoteToFoler`）、`delete` |
 | 6 | 提醒 | `NoteEditActivity`、`AlarmReceiver`、`AlarmInitReceiver` | `setAlertDate`、`onReceive` |
 | 7 | 桌面微件 | `NoteWidgetProvider`（及 2x/4x 子类）、`NoteEditActivity` | `onUpdate`、`updateWidget` |
-| 8 | 通话记录便签 | `NoteItemData`、`Contact`、`Notes` | `getCallDate`、`getContact` |
-| 9 | 数据导出 | `BackupUtils`、`NotesListActivity` | `exportToExternal`、`onMenuItemClick` |
+| 8 | 通话记录便签 | `NoteItemData`、`Contact`、`Notes` | `getCallName`、`getContact` |
+| 9 | 数据导出 | `BackupUtils`、`NotesListActivity` | `exportToText`、`exportNoteToText`、`onMenuItemClick` |
 | 10 | 云同步 | `NotesPreferenceActivity`、`GTaskSyncService`、`GTaskManager`、`GTaskClient` | `startSync`、`onStartCommand`、`sync`、`login` |
-| 11 | 设置 | `NotesPreferenceActivity` | `onCreate`、`onPreferenceChange` |
+| 11 | 设置 | `NotesPreferenceActivity` | `onCreate`、`onPreferenceClick` |
 
 ## 2 开源软件的代码标注
 
@@ -104,7 +104,7 @@ UI（列表/编辑）
 - **块级**（触发器 SQL）：逐个说明 `UPDATE OF parent_id` 即使值不变也会触发、
   snippet 触发器只看旧 `mime_type`、级联删除不递归等盲区。
 - **语句级**（`Contact.getContact`）：标注缓存懒初始化、`replace` 字面量替换
-  两处 `+` 占位符、游标只取首行的原因。
+  一处 `+` 占位符、游标只取首行的原因。
 
 原始类 `AlarmAlertActivity` 已因 M4 提醒重构删除，不计入标注统计。
 
@@ -188,10 +188,10 @@ UI（列表/编辑）
   修复 6 个 Error 后为 0 Error / 174 Warning；9 项维护全部完成后为
   0 Error / 178 Warning（M7–M9 新增 4 条）；成员功能合并后重扫为
   0 Error / 180 Warning。
-  3 个 Error 是原始代码遗留（`-View.VISIBLE` 异常写法、布局缺 orientation、
-  4 条字符串缺中文翻译），已在维护中修复；剩余 Warning 以资源与国际化建议为主
-  （`docs/analysis/lint/`）。
-- **SonarQube**（Community Build 26.11，12-08 合并后重扫）：维护后代码 42 个问题
+  6 个 Error（3 类规则）是原始代码遗留（`-View.VISIBLE` 异常写法 1 处、布局缺
+  orientation 1 处、`MissingTranslation` 4 条），已在维护中修复；剩余 Warning 以
+  资源与国际化建议为主（`docs/analysis/lint/`）。
+- **SonarQube**（Community Build 26.11，12-01 合并、12-08 重扫）：维护后代码 42 个问题
   （漏洞 40、Bug 2、坏味道 0），安全性评级由原始代码的 D 升到 C；与原始代码对比
   注释密度 5.1% → 20.8%（60 文件 / 90 类）、漏洞 51 → 40、重复行密度 2.9% → 2.1%，
   两个 CRITICAL（S5322/S5324）随维护修复消失（`docs/analysis/sonar/`）。
