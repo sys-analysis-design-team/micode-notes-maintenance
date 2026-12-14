@@ -51,7 +51,8 @@ officegen review 小米便签开源软件维护.pptx --pdf --images renders --co
 每页都有讲稿备注，演示者视图可直接读。
 
 **团队新功能已回填（2026-12-08）**：第 8 页两张卡换成实际功能与截图，第 9 页类图含组员 7 类，
-第 10 页数字同步（78 单测 / 28 提交 / Lint 180 / Sonar 42 问题）。数字口径见
+第 10 页数字同步（78 单测 / Lint 180 / Sonar 42 问题）；提交数按推送后的最终口径为
+**32**（2026-12-14 修正，原 28 是 12-08 构建时点值）。数字口径见
 `tools/count_maintenance.py`、`sh gradlew lintDebug`、`python tools/scan_sonar.py`。
 
 ## 截图加工
