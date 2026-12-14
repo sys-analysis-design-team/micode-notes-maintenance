@@ -127,8 +127,8 @@ def cover(d: Deck) -> None:
            size=16, color=INK, font=SANS, align=PP_ALIGN.CENTER)
     d.text(s, 4.23, 6.35, 4.9, 0.3, "2026 年 12 月", size=14, color=MUTED,
            font=SANS, align=PP_ALIGN.CENTER)
-    d.notes(s, "开场一句话：我们维护的是小米开源的便签应用 MiCode/Notes，"
-               "原始工程是 Eclipse 时代的，今天讲四件事：读懂它、修好它、给它加功能、证明它真的能跑。")
+    d.notes(s, "开场 15 秒：我们维护的是小米开源的便签应用 MiCode/Notes，原始工程是 Eclipse 时代的。"
+               "背景和标注快速带过，重点讲我们修了什么、新增了哪些功能，以及怎么证明它真的能用。")
 
 
 def arch_page(d: Deck) -> None:
@@ -197,157 +197,192 @@ def annotation_page(d: Deck) -> None:
                "发现的缺陷只记录不改，留给维护项统一处理。")
 
 
-def modernization_page(d: Deck) -> None:
+def fix_page(d: Deck) -> None:
     s = d.slide(WHITE)
-    header(d, s, "03 修复", "问题一：老工程跑不起来")
-    rows = [
-        ("没有构建脚本", "Eclipse ADT 结构 → Gradle 9.2.1 + AGP 9 迁移，工程可构建。"),
-        ("装不上", "无 targetSdk，Android 14+ 拒绝安装；补 targetSdk 34。"),
-        ("构建失败", "带 intent-filter 的组件缺 android:exported，target 31+ 直接报错。"),
-        ("运行崩溃", "PendingIntent 未指定可变性、动态广播未设导出标志，逐处修复。"),
-        ("API 已移除", "Apache HttpClient 与 setLatestEventInfo 在新系统不存在。"),
-        ("依赖已下线", "Google Tasks 后端关闭——同步入口退役，源码保留不接入 UI。"),
+    header(d, s, "03 修复", "修复：老工程跑起来，数据守得住")
+    kicker(d, s, X0, 1.86, "问题一 · 老工程跑不起来（M1）", w=5.6)
+    left = [
+        ("构建与安装", "Eclipse 结构 → Gradle 9.2.1 + AGP 9；补 targetSdk 34 可安装"),
+        ("组件导出", "带 intent-filter 的组件缺 android:exported → 逐处补上"),
+        ("运行崩溃", "PendingIntent 可变性、动态广播导出标志逐处修复"),
+        ("旧 API 移除", "Apache HttpClient、setLatestEventInfo 已移除 → 替换"),
+        ("同步退役", "Google Tasks 后端已关闭 → 入口退役，源码保留"),
     ]
-    y = 2.0
-    for i, (head, body) in enumerate(rows, 1):
-        row(d, s, X0, y, 8.1, f"{i:02d}", head, body)
-        if i < len(rows):
-            d.line(s, X0, y + 0.74, 8.1, y + 0.74, color=HAIRLINE, width=0.75)
-        y += 0.78
-    phone(d, s, "raw_shot_list.png", 9.55, 1.98, 2.1,
-          caption="迁移后：Android 17 正常运行")
-    footer(d, s)
-    d.notes(s, "这是六个维护项里工作量最大的一项：从装不上到能跑通，"
-               "每一步都是 Android 版本演进的硬约束。")
+    y = 2.22
+    for i, (head, body) in enumerate(left, 1):
+        row(d, s, X0, y, 5.6, f"{i:02d}", head, body, num_size=16,
+            head_size=12, body_size=9.6, body_h=0.34)
+        if i < len(left):
+            d.line(s, X0, y + 0.66, X0 + 5.6, y + 0.66, color=HAIRLINE, width=0.75)
+        y += 0.70
 
-
-def provider_page(d: Deck) -> None:
-    s = d.slide(WHITE)
-    header(d, s, "03 修复", "问题二：数据安全与导出失效")
-    rows = [
-        ("Provider 裸奔", "未设 exported 与权限，任意应用可读写全部便签 → 收紧为应用内访问。"),
-        ("SQL 拼接", "条件用字符串拼接、replaceFirst 构造 → 抽出 ProviderSql，全部参数绑定。"),
-        ("导出失效", "写外部存储根目录 + 默认字符集 → Android 10+ 失败、中文乱码。"),
-        ("M3 方案", "SAF 选择位置 + UTF-8 导出；JSON 全量备份/恢复，坏文件不改动数据。"),
+    kicker(d, s, 6.85, 1.86, "问题二 · 数据安全与导出（M2 / M3）", w=5.6)
+    right = [
+        ("Provider 裸奔", "未设 exported 与权限，任意应用可读写 → 收紧为应用内访问"),
+        ("SQL 拼接", "条件字符串拼接 → ProviderSql 全部参数绑定"),
+        ("导出失效", "写外部存储根目录 + 默认字符集 → SAF + UTF-8"),
+        ("JSON 备份", "TXT 导出 + JSON 全量备份/恢复；坏文件、空文件不改数据"),
     ]
-    y = 2.0
-    for i, (head, body) in enumerate(rows, 1):
-        row(d, s, X0, y, 8.1, f"{i:02d}", head, body)
-        if i < len(rows):
-            d.line(s, X0, y + 0.86, 8.1, y + 0.86, color=HAIRLINE, width=0.75)
-        y += 0.9
-    d.rect(s, X0, 5.66, 8.1, 1.05, fill=PANEL, line=LINE_LIGHT, lw=0.75,
+    y = 2.22
+    for i, (head, body) in enumerate(right, 1):
+        row(d, s, 6.85, y, 5.6, f"{i:02d}", head, body, num_size=16,
+            head_size=12, body_size=9.6, body_h=0.34)
+        if i < len(right):
+            d.line(s, 6.85, y + 0.66, 12.45, y + 0.66, color=HAIRLINE, width=0.75)
+        y += 0.70
+
+    d.rect(s, X0, 5.86, CW, 0.86, fill=PANEL, line=LINE_LIGHT, lw=0.75,
            radius=0.0, shape=MSO_SHAPE.RECTANGLE)
-    d.rect(s, X0, 5.66, 0.05, 1.05, fill=BLUE, line=None,
+    d.rect(s, X0, 5.86, 0.05, 0.86, fill=BLUE, line=None,
            shape=MSO_SHAPE.RECTANGLE)
-    d.text(s, X0 + 0.22, 5.8, 7.7, 0.82,
-           "SonarQube 两个 CRITICAL 随修复消失：\n"
-           "S5322 动态广播接收器无权限 · S5324 敏感数据写外部存储",
+    d.text(s, X0 + 0.22, 5.98, 11.2, 0.62,
+           "SonarQube CRITICAL 2 → 0：S5322 动态广播无权限 · S5324 敏感数据写外部存储；\n"
+           "安全评级 D → C。修复后 Android 17 模拟器全功能回归通过。",
            size=10.5, color=INK, font=SANS, line_spacing=1.35)
-    phone(d, s, "raw_shot_editor.png", 9.55, 1.98, 2.1,
-          caption="编辑页：字号 / 背景色 / 提醒")
     footer(d, s)
-    d.notes(s, "安全问题的展示价值在于：人工分析和 SonarQube 各自独立地指出了同样两处 CRITICAL，"
-               "修完之后评级从 D 升到 C。")
+    d.notes(s, "修复合并一页讲，约 50 秒：M1 让它能装能跑——Gradle 迁移、targetSdk、exported、"
+               "PendingIntent 和旧 API 逐项处理，下线的 GTask 同步直接退役；"
+               "M2/M3 让它安全——Provider 收紧、SQL 参数化、SAF 导出和 JSON 备份。"
+               "两个 SonarQube CRITICAL 随之消失，安全评级 D 升 C。")
 
 
-def reminder_trash_page(d: Deck) -> None:
+def reminder_page(d: Deck) -> None:
     s = d.slide(WHITE)
-    header(d, s, "04 拓展", "提醒、通知与可恢复删除")
-    phone(d, s, "raw_shot_notification.png", X0, 1.95, 2.05,
-          caption="M4 通知：渠道 + 动作 + 回跳")
-    phone(d, s, "raw_shot_trash.png", 10.3, 1.95, 2.05,
-          caption="M5 回收站：恢复 / 彻底删除 / 清空")
+    header(d, s, "04 新功能 ①", "提醒体系：到点必响，重复自动排")
     rows = [
-        ("M4 提醒重构", "精确闹钟权限适配；通知渠道与动作按钮；开机重排全部提醒。"),
-        ("M9 重复提醒", "每天 / 每周 / 工作日三档，到点自动推进下一次；"
-                        "改系统时间的补偿路径做了幂等，不会一次跳两天。"),
-        ("M5 回收站", "删除改为软删除；支持恢复、彻底删除、清空回收站。"),
-        ("文件夹保护", "删除文件夹时按层级进入回收站，恢复后回到原位置。"),
+        ("M4 通知重构", "精确闹钟与通知权限逐项适配；通知带动作按钮，\n点击回到便签。"),
+        ("可靠调度", "开机后自动重排全部提醒；改期、取消、重启\n持久化均实测通过。"),
+        ("M9 重复提醒", "每天 / 每周 / 工作日三档，触发后自动推进下一次。"),
+        ("竞态修复", "改系统时间的补偿与过期闹钟各推一步 →\n幂等判断，不会一次跳两天。"),
     ]
-    y = 2.0
+    y = 2.16
     for i, (head, body) in enumerate(rows, 1):
-        row(d, s, 3.3, y, 6.7, f"{i:02d}", head, body)
+        row(d, s, X0, y, 4.35, f"{i:02d}", head, body, num_size=16,
+            head_size=12, body_size=9.8, body_h=0.52)
         if i < len(rows):
-            d.line(s, 3.3, y + 1.02, 10.0, y + 1.02, color=HAIRLINE, width=0.75)
-        y += 1.1
+            d.line(s, X0, y + 0.90, 5.13, y + 0.90, color=HAIRLINE, width=0.75)
+        y += 0.94
+    d.text(s, X0, 5.98, 4.3, 0.8, "旧版提醒在新系统直接失效——\n现在是可依赖的提醒。",
+           size=12, color=BLUE, font=SERIF, line_spacing=1.3)
+    phone(d, s, "raw_shot_picker.png", 5.35, 1.95, 2.0, caption="① 选定日期与时间")
+    phone(d, s, "raw_shot_repeat.png", 7.83, 1.95, 2.0,
+          caption="② 重复：每天 / 每周 / 工作日")
+    phone(d, s, "raw_shot_notification.png", 10.31, 1.95, 2.0,
+          caption="③ 到点通知，点击回到便签")
     footer(d, s)
-    d.notes(s, "提醒这块的坑在 Android 12+ 的精确闹钟和 13+ 的通知权限，"
-               "都做了降级路径；M9 在真机拨时钟测试时抓到一个双推进竞态——"
-               "系统改时间的补偿和过期闹钟各推进一步，一次跳掉一整天，"
-               "靠幂等判断修掉。回收站是软删除，不改变原有列表查询逻辑。")
+    d.notes(s, "新功能部分第一页：提醒。三张图按操作顺序：选日期时间、选重复方式、到点通知。"
+               "M4 踩的坑是 Android 12+ 的精确闹钟和 13+ 的通知权限，都做了权限申请与说明；"
+               "M9 在模拟器拨时钟测试时抓到一个双推进竞态——改系统时间的补偿和过期闹钟各推一步，"
+               "一次跳掉一整天，靠 advanceRepeat 幂等判断修掉。这一页要讲清：提醒是真能响、能重复、能回跳的。")
 
 
 def ai_page(d: Deck) -> None:
     s = d.slide(WHITE)
-    header(d, s, "04 拓展", "AI 摘要与待办提取")
-    phone(d, s, "raw_shot_ai.png", 1.05, 1.95, 2.05,
-          caption="分析结果：摘要 + 待办清单")
+    header(d, s, "04 新功能 ②", "AI 摘要与待办：把大模型做成可选件")
     rows = [
-        ("链路", "AiSettings 配置 → AiClient 调 OpenAI 兼容接口 → AiResultParser 解析。"),
-        ("离线兜底", "未配置或请求失败时，LocalNoteAnalyzer 用规则提取摘要与待办。"),
-        ("安全", "API Key 只存本机、不入数据库；清空入口一键移除。"),
-        ("可控", "分析结果先预览，用户确认后才写入便签正文。"),
-        ("工程化", "解析与离线规则是纯 Java 类，16 条单测覆盖格式与边界。"),
+        ("链路", "编辑页菜单 → AiSettings → AiClient（OpenAI 兼容）→ AiResultParser。"),
+        ("容错解析", "截取首个 { 到最后一个 } 并严格校验；\n摘要 ≤200 字、待办 ≤5 条去重。"),
+        ("离线兜底", "未配置 / 超时 / 断网 → LocalNoteAnalyzer 规则提取并标注。"),
+        ("安全可控", "Key 只存本机不入库；结果先预览，确认后才写入正文。"),
+        ("工程化", "解析与离线是纯 Java 类，16 条单测覆盖格式与边界。"),
     ]
-    y = 2.0
+    y = 2.12
     for i, (head, body) in enumerate(rows, 1):
-        row(d, s, 4.15, y, 8.3, f"{i:02d}", head, body, body_size=11)
+        row(d, s, X0, y, 4.35, f"{i:02d}", head, body, num_size=16,
+            head_size=12, body_size=9.8, body_h=0.5)
         if i < len(rows):
-            d.line(s, 4.15, y + 0.78, 12.45, y + 0.78, color=HAIRLINE, width=0.75)
-        y += 0.88
+            d.line(s, X0, y + 0.82, 5.13, y + 0.82, color=HAIRLINE, width=0.75)
+        y += 0.85
+    d.text(s, X0, 6.35, 4.3, 0.3, "配置了用真实接口，没配置也能离线分析。",
+           size=11, color=BLUE, font=SERIF)
+    phone(d, s, "raw_shot_ai.png", 5.35, 1.95, 2.0,
+          caption="① 分析结果：摘要 + 待办")
+    phone(d, s, "raw_shot_ai_inserted.png", 7.83, 1.95, 2.0,
+          caption="② 写入正文：摘要与待办清单")
+    phone(d, s, "raw_shot_ai_offline.png", 10.31, 1.95, 2.0,
+          caption="③ 离线兜底：规则分析并明确标注")
     footer(d, s)
-    d.notes(s, "这一项是加分项。重点讲三件事：可离线、可回退、确认后才落地。"
-               "大模型接口是可选项，不配置也能用。")
+    d.notes(s, "这是新功能里最亮的一项：M6 AI 摘要与待办。三张图分别是在线分析结果、"
+               "确认后写入正文、断网时的离线兜底。讲三个关键词：可选件——不配 Key 也能用离线规则；"
+               "可控——先预览，点插入才落库；安全——Key 只存本机 SharedPreferences，"
+               "建库、日志、备份 JSON 都扫过没有泄露。解析器做了容错与上限，16 条单测覆盖。")
 
 
 def experience_page(d: Deck) -> None:
     s = d.slide(WHITE)
-    header(d, s, "04 拓展", "体验增强与团队新功能")
-    phone(d, s, "raw_shot_dark.png", X0, 1.92, 2.05, caption="M7 深色模式：三态切换")
-    phone(d, s, "raw_shot_pinned.png", 3.06, 1.92, 2.05,
-          caption="M8 置顶：图钉标记，排序靠前")
-    d.text(s, 5.42, 2.0, 2.85, 0.3, "M7 深色模式", size=13, bold=True, color=INK,
-           font=SANS)
-    d.text(s, 5.42, 2.36, 2.85, 1.0,
-           "跟随系统 / 浅色 / 深色三态切换；只改窗口与控件，便签纸保持浅色。",
-           size=10.2, color=MUTED, font=SANS, line_spacing=1.3)
-    d.text(s, 5.42, 3.6, 2.85, 0.3, "M8 便签置顶", size=13, bold=True, color=INK,
-           font=SANS)
-    d.text(s, 5.42, 3.96, 2.85, 1.0,
-           "多选批量置顶；置顶状态只存本机，不进备份 JSON。",
-           size=10.2, color=MUTED, font=SANS, line_spacing=1.3)
-    d.text(s, 5.42, 5.35, 2.85, 0.8, "便签纸始终浅色——\n纸张质感是产品特征。",
-           size=11.5, color=BLUE, font=SERIF, line_spacing=1.3)
-
-    d.rect(s, 8.55, 1.92, 3.99, 4.62, fill=PANEL, line=LINE_LIGHT, lw=0.75,
-           radius=0.0, shape=MSO_SHAPE.RECTANGLE)
-    d.text(s, 8.78, 2.06, 3.6, 0.3, "团队新功能（已合并 develop）", size=13,
-           bold=True, color=BLUE, font=SANS)
-    d.text(s, 8.78, 2.38, 3.6, 0.26, "标签/搜索 · 统计/排序，均带单测",
-           size=10, color=MUTED, font=SANS)
-    members = [
-        ("刘嘉", "标签系统 + 站内搜索", "给便签打标签、按标签筛选；关键词全局搜索带相关度排序与历史记录。",
-         "+1,180 行 · 29 条单测", "raw_shot_search.png", 2.7),
-        ("罗奕峰", "正文统计 + 列表排序", "编辑页一键统计字符与行数；列表按编辑或创建时间四向排序。",
-         "+153 行 · 9 条单测", "raw_shot_stats.png", 4.62),
+    header(d, s, "04 新功能 ③", "可恢复删除与体验增强")
+    blocks = [
+        ("M5 回收站",
+         "删除改为软删除：恢复、彻底删除（二次确认）、清空；\n"
+         "删除文件夹按层级进回收站，恢复回原位置。"),
+        ("M7 深色模式",
+         "跟随系统 / 浅色 / 深色三态；只改窗口与控件，\n"
+         "便签纸始终浅色——纸张质感是产品特征。"),
+        ("M8 便签置顶",
+         "多选批量置顶 / 取消，置顶排在列表最前；\n状态只存本机，不进 JSON 备份。"),
     ]
-    for name, feature, desc, stat_line, shot, y in members:
-        frame(d, s, 8.78, y, 3.54, 1.78)
-        d.picture(s, str(ASSETS / shot), 8.9, y + 0.12, w=0.72)
-        d.text(s, 9.75, y + 0.1, 2.42, 0.26, name, size=11, bold=True, color=INK,
-               font=SANS)
-        d.text(s, 9.75, y + 0.38, 2.42, 0.26, feature, size=10, bold=True,
-               color=BLUE, font=SANS)
-        d.text(s, 9.75, y + 0.7, 2.44, 0.72, desc, size=10, color=MUTED,
-               font=SANS, line_spacing=1.25)
-        d.text(s, 9.75, y + 1.47, 2.42, 0.24, stat_line, size=10, color=INK,
-               font=SANS)
+    y = 1.9
+    for head, body in blocks:
+        d.text(s, X0, y, 4.35, 0.3, head, size=13, bold=True, color=INK, font=SANS)
+        d.text(s, X0, y + 0.34, 4.3, 0.78, body, size=10, color=MUTED,
+               font=SANS, line_spacing=1.3)
+        y += 1.32
+    d.text(s, X0, 5.95, 4.3, 0.8, "误删可找回，夜里不刺眼，\n重要的便签浮在最上面。",
+           size=12, color=BLUE, font=SERIF, line_spacing=1.3)
+    phone(d, s, "raw_shot_trash_actions.png", 5.35, 1.95, 2.0,
+          caption="回收站：恢复 / 彻底删除 / 取消")
+    phone(d, s, "raw_shot_dark.png", 7.83, 1.95, 2.0,
+          caption="深色模式：切换后的主列表")
+    phone(d, s, "raw_shot_pinned.png", 10.31, 1.95, 2.0,
+          caption="置顶：图钉标记，排在最前")
     footer(d, s)
-    d.notes(s, "M7/M8 是组长这一轮加的体验项：深色模式按三态切换，但便签纸刻意保持浅色，"
-               "因为纸张质感是这个产品的特征；置顶是本地 UI 状态，不进备份。"
-               "右侧两位成员的新功能已合并进 develop：刘嘉的标签与搜索改动最深，新加 5 个类、"
-               "29 条单测；罗奕峰的统计与排序是纯逻辑小类，9 条单测。")
+    d.notes(s, "这一页是三项体验新功能：M5 回收站把删除改成软删除，可恢复、彻底删除要二次确认，"
+               "删文件夹按层级进回收站并恢复回原位置；M7 深色模式三态切换，但便签纸刻意保持浅色；"
+               "M8 置顶支持多选批量操作，状态只存本机不进备份。三张图从左到右正好对应三项。")
+
+
+def team_page(d: Deck) -> None:
+    s = d.slide(WHITE)
+    header(d, s, "04 新功能 ④ · 团队", "团队新功能：标签搜索 + 统计排序")
+    d.text(s, X0, 1.9, 3.95, 0.32, "刘嘉 · 标签系统 + 站内搜索", size=13.5,
+           bold=True, color=INK, font=SANS)
+    d.text(s, X0, 2.28, 3.9, 0.56,
+           "给便签打标签、按标签筛选；\n关键词全局搜索按相关度排序，带搜索历史。",
+           size=10, color=MUTED, font=SANS, line_spacing=1.25)
+    d.text(s, X0, 2.88, 3.9, 0.26, "+1,180 / −10 行 · 5 个新类 · 29 条单测",
+           size=10.2, color=BLUE, font=SANS)
+    d.text(s, X0, 3.55, 3.95, 0.32, "罗奕峰 · 正文统计 + 列表排序", size=13.5,
+           bold=True, color=INK, font=SANS)
+    d.text(s, X0, 3.93, 3.9, 0.56,
+           "编辑页一键统计字符与行数；列表按编辑 / 创建时间四向排序。",
+           size=10, color=MUTED, font=SANS, line_spacing=1.25)
+    d.text(s, X0, 4.53, 3.9, 0.26, "+153 / −6 行 · 2 个新类 · 9 条单测",
+           size=10.2, color=BLUE, font=SANS)
+    d.text(s, X0, 5.25, 3.9, 0.8,
+           "两位成员的功能都按原分层扩展并已合并 develop：\n"
+           "新增 7 个类、+1,333 / −16 行、38 条单测。",
+           size=10, color=MUTED, font=SANS, line_spacing=1.3)
+    d.text(s, X0, 6.2, 3.9, 0.6, "两个独立功能，\n同一套分层与单测标准。",
+           size=11.5, color=BLUE, font=SERIF, line_spacing=1.3)
+    phones = [
+        ("raw_shot_tags.png", "标签编辑与筛选"),
+        ("raw_shot_search.png", "站内搜索与历史"),
+        ("raw_shot_sort.png", "列表四向排序"),
+        ("raw_shot_stats.png", "正文统计"),
+    ]
+    x = 4.86
+    for shot, caption in phones:
+        phone(d, s, shot, x, 1.95, 1.65, caption=caption)
+        x += 1.95
+    d.text(s, 4.86, 6.08, 7.68, 0.5,
+           "38 条单测：TagSql 6 · TagNames 8 · NoteSearchSql 8 · SearchHistory 7 · "
+           "NoteListSort 3 · NoteTextStatistics 6",
+           size=10, color=MUTED, font=SANS, line_spacing=1.3)
+    footer(d, s)
+    d.notes(s, "最后一项新功能来自两位组员：刘嘉的标签系统与站内搜索——5 个新类、"
+               "+1,180 行、29 条单测；罗奕峰的正文统计与列表排序——2 个新类、+153 行、9 条单测。"
+               "四张图分别对应标签编辑、搜索与历史、四向排序、正文统计。两个功能都按原分层扩展，"
+               "已合并 develop，合计 7 个新类、38 条单测。")
 
 
 def class_diagram_page(d: Deck) -> None:
@@ -378,10 +413,10 @@ def closeout_page(d: Deck) -> None:
         x += 2.36
     d.rect(s, X0, 3.6, CW, 0.84, fill=PANEL, line=LINE_LIGHT, lw=0.75,
            radius=0.0, shape=MSO_SHAPE.RECTANGLE)
-    d.text(s, X0 + 0.24, 3.72, 2.6, 0.3, "演示：25 秒连续操作（录屏）", size=10.5,
+    d.text(s, X0 + 0.24, 3.72, 2.6, 0.3, "验证证据", size=10.5,
            bold=True, color=BLUE, font=SANS)
     d.text(s, X0 + 0.24, 4.04, 11.2, 0.3,
-           "新建便签 → 设提醒 → 到点通知 → 回收站恢复 → 导出/备份 → AI 摘要",
+           "78 条单测全部通过 · Android 17 模拟器实测 · Sonar / Lint 前后对比 · tools 脚本可复算",
            size=10.5, color=INK, font=SANS)
     kicker(d, s, X0, 4.66, "团队分工", w=4.0)
     d.bullets(s, X0, 5.02, 5.9, 1.4, [
@@ -394,14 +429,15 @@ def closeout_page(d: Deck) -> None:
            "gtask 退役包 36 个旧问题保留未修；Lint 剩余 180 个资源类 Warning 未逐条处理；"
            "AI 仅支持 OpenAI 兼容接口。\n"
            "9 项维护 +3,451 / −1,068 行、33 个文件；成员功能 +1,333 / −16 行；"
-           "develop 领先 master 33 个提交；报告、UML、扫描原始数据随交付包提供。",
+           "develop 领先 master 34 个提交；报告、UML、扫描原始数据随交付包提供。",
            size=10, color=MUTED, font=SANS, line_spacing=1.35)
     d.text(s, X0, 6.38, 8.0, 0.4, "谢谢，请老师提问", size=15, color=BLUE,
            font=SERIF)
     footer(d, s)
-    d.notes(s, "五个数字按顺序报完就进入录屏，不逐条解释；"
-               "如果老师问口径，指向 tools/ 脚本和 Sonar 的 JSON 原始输出。"
-               "最后 30 秒讲分工与局限；局限主动说出来，比被问到好。")
+    d.notes(s, "五个数字按顺序快速报完：78 条单测、注释密度 5.1% 到 20.8%、Sonar 漏洞 51 到 40、"
+               "安全评级 D 到 C、重复率 2.9% 到 2.1%；口径都在 tools 脚本和 Sonar 原始 JSON 里。"
+               "然后讲团队分工与局限——局限主动说出来，比被问到好。"
+               "最后翻回新功能四页留给提问。")
 
 
 def build(out: Path) -> Path:
@@ -409,11 +445,11 @@ def build(out: Path) -> Path:
     cover(d)
     arch_page(d)
     annotation_page(d)
-    modernization_page(d)
-    provider_page(d)
-    reminder_trash_page(d)
+    fix_page(d)
+    reminder_page(d)
     ai_page(d)
     experience_page(d)
+    team_page(d)
     class_diagram_page(d)
     closeout_page(d)
     path = d.save(out)
