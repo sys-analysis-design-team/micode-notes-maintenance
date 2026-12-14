@@ -35,7 +35,7 @@
 | Android Lint | ✅ 0 Error / 180 Warning | `docs/analysis/lint/`（txt + html + summary，2026-12-08 重扫）；M6 174 → 9 项维护 178 → 成员合并 180 |
 | SonarQube 扫描（前后对比） | ✅ 2026-12-08 重扫 | `docs/analysis/sonar/`；原始 53 问题/安全 D → 维护后 42 问题/安全 C；60 文件/90 类、注释密度 5.1%→20.8%、重复率 2.9%→2.1%；脚本 `tools/scan_sonar.py` |
 | UML 图（PlantUML） | ✅ 已含成员功能 7 类 | `docs/uml/`：用例图×2、包图×2、维护后类图（+TagStore/TagSql/NoteListSort/TagNames/NoteSearchSql/SearchHistory/NoteTextStatistics），PNG 已重渲染并同步 PPT |
-| 成果 PPT 10 页 | ✅ 2026-12-08 回填完成 | `dist/小米便签开源软件维护.pptx` + PDF；第 8 页成员卡换实际功能（标签搜索/统计排序 + 小截图）、第 9 页类图 22 类、第 10 页 78 单测/20.8%/180/28 提交 + 分工；视觉评审仅 small-text warning、0 error |
+| 成果 PPT 10 页 | ✅ 2026-12-08 回填完成；当日晚视觉重绘 | `dist/小米便签开源软件维护.pptx` + PDF；第 8 页成员卡换实际功能（标签搜索/统计排序 + 小截图）、第 9 页类图 22 类、第 10 页 78 单测/20.8%/180/28 提交 + 分工。**2026-12-08 视觉重做：按 T002 蓝线简约风重绘 10 页（内容与讲稿不变），视觉评审 PASS 0 错误/0 警告，PDF 经 gs 压缩 19.4MB→919KB**；第 6 页回收站截图补至 3 条记录 |
 
 ## 三、维护项
 
@@ -90,4 +90,5 @@
 - 2026-11-24：远端 develop = 本地 `134debb`（master..HEAD 24 提交）。
 - 2026-12-01：组员合并后远端 develop = `85ea7af`（master..HEAD 28 提交）。
 - 2026-12-08：回填提交 `849b5a2` 已推送，远端 develop = 本地 HEAD。
+- 2026-12-08 晚：PPT 视觉重做（T002 蓝线简约 10 页 + 回收站截图更新 + PDF 压缩）；2026-12-14 提交入库。
 - 兜底脚本：`tools/gh_api_push.py`（提交里的精确 blob，不读工作区）。
